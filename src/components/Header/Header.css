@@ -23,36 +23,19 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
   text-decoration: none;
   flex-shrink: 0;
 }
 
-.brand-icon {
-  font-size: 22px;
-  color: var(--gold);
-  line-height: 1;
+.brand-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  transition: opacity 0.2s;
 }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.brand-name {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-heading);
-  letter-spacing: 0.01em;
-}
-
-.brand-title {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--gold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.brand:hover .brand-logo {
+  opacity: 0.85;
 }
 
 /* ── Desktop nav ──────────────────────────────────────────── */
@@ -203,5 +186,15 @@
 
   .mobile-menu.is-open {
     display: flex;
+  }
+
+  .brand-logo {
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-logo {
+    height: 36px;
   }
 }

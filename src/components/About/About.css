@@ -5,12 +5,17 @@
   background: var(--bg-surface);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  padding-block: 80px;
+  padding-block: 48px;
 }
 
-.about-inner {
-  max-width: 760px;
+.about-container {
+  max-width: 1200px;
+}
+
+/* ── Header (centered) ───────────────────────────────────── */
+.about-header {
   text-align: center;
+  margin-bottom: 40px;
 }
 
 /* ── Section label ────────────────────────────────────────── */
@@ -84,7 +89,91 @@
   background: linear-gradient(90deg, var(--gold), transparent);
   border-radius: 4px;
   margin-inline: auto;
+  margin-top: 24px;
+}
+
+/* ── Two-column Layout ───────────────────────────────────── */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 60px;
+  align-items: start;
+  margin-bottom: 60px;
+}
+
+.about-content {
+  min-width: 0;
+}
+
+/* ── Headshot (right side) ───────────────────────────────── */
+.about-photo-wrap {
+  position: sticky;
+  top: 100px;
+}
+
+.about-photo-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid var(--gold-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.about-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+}
+
+/* ── Tab Navigation ──────────────────────────────────────── */
+.about-tabs {
+  display: flex;
+  gap: 16px;
   margin-bottom: 36px;
+  border-bottom: 2px solid var(--border);
+  overflow-x: auto;
+}
+
+.about-tab {
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.about-tab:hover {
+  color: var(--gold);
+}
+
+.about-tab.is-active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* ── Tab Panel ───────────────────────────────────────────── */
+.about-tab-panel {
+  display: none;
+}
+
+.about-tab-panel.is-active {
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* ── Bio ──────────────────────────────────────────────────── */
@@ -113,9 +202,28 @@
 /* Reuse .btn classes from Hero.css via global scope */
 
 /* ── Responsive ───────────────────────────────────────────── */
-@media (max-width: 640px) {
+@media (max-width: 1024px) {
+  .about-layout {
+    grid-template-columns: 1fr 320px;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
   .about-section {
-    padding-block: 56px;
+    padding-block: 36px;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .about-photo-wrap {
+    position: static;
+    max-width: 400px;
+    margin-inline: auto;
   }
 
   .about-highlights {
@@ -139,5 +247,15 @@
 
   .about-cta-row .btn {
     justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-header {
+    margin-bottom: 40px;
+  }
+
+  .about-photo-wrap {
+    max-width: 100%;
   }
 }

@@ -1,0 +1,196 @@
+/* ============================================================
+   Donate Section
+   ============================================================ */
+.donate-section {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-block: 48px;
+}
+
+.donate-inner {
+  max-width: 900px;
+  text-align: center;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.donate-header {
+  margin-bottom: 40px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.donate-heading {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.donate-subhead {
+  font-size: 17px;
+  color: var(--text);
+  line-height: 1.6;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+/* ── Donation Methods ─────────────────────────────────────── */
+.donate-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.donate-method {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 28px;
+  text-align: left;
+}
+
+.donate-method-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 12px;
+}
+
+.donate-method-desc {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.donate-address {
+  background: var(--bg);
+  border-left: 3px solid var(--gold);
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.donate-address p {
+  margin: 0;
+}
+
+.donate-btn {
+  display: inline-block;
+  width: 100%;
+}
+
+/* ── Contribution Limits ──────────────────────────────────── */
+.donation-limits {
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  border-radius: 12px;
+  padding: 36px;
+  margin-bottom: 36px;
+}
+
+.limits-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 24px;
+}
+
+.limits-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.limit-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  min-width: 300px;
+}
+
+.limit-label {
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.limit-amount {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.limit-note {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gold-border);
+  font-size: 14px;
+  color: var(--text-heading);
+}
+
+.limit-note p {
+  margin: 0;
+}
+
+/* ── Disclaimer ───────────────────────────────────────────── */
+.donate-disclaimer {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .donate-section {
+    padding-block: 36px;
+  }
+
+  .donate-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .donate-method {
+    padding: 28px 20px;
+  }
+
+  .donation-limits {
+    padding: 28px 20px;
+  }
+
+  .limit-item {
+    flex-direction: column;
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .donate-header {
+    margin-bottom: 32px;
+  }
+
+  .donate-method {
+    padding: 20px 16px;
+  }
+
+  .donation-limits {
+    padding: 20px 16px;
+  }
+}

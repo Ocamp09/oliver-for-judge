@@ -1,95 +1,152 @@
-import { useState } from 'react'
-import './Volunteer.css'
+import { useState } from "react";
+import "./Volunteer.css";
 
 const GET_INVOLVED_OPTIONS = [
-  { id: 'yard-sign',     label: 'Yard Sign' },
-  { id: 'volunteer',     label: 'Volunteer' },
-]
+  { id: "yard-sign", label: "Yard Sign" },
+  { id: "volunteer", label: "Volunteer" },
+];
 
 const INITIAL_STATE = {
-  firstName:   '',
-  lastName:    '',
-  email:       '',
-  zip:         '',
-  phone:       '',
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
   involvement: [],
-  subject:     '',
-  message:     '',
-}
+  subject: "",
+  message: "",
+};
 
 export default function Volunteer() {
-  const [form, setForm]       = useState(INITIAL_STATE)
-  const [errors, setErrors]   = useState({})
-  const [submitted, setSubmitted] = useState(false)
+  const [form, setForm] = useState(INITIAL_STATE);
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitResult, setSubmitResult] = useState(null);
+  
+  // Web3Forms public access key
+  const WEB3FORMS_ACCESS_KEY = "11254d29-6802-4a15-85cb-14f108798fab";
 
   /* ── Helpers ──────────────────────────────────────────────── */
   function handleChange(e) {
-    const { name, value } = e.target
-    setForm(prev => ({ ...prev, [name]: value }))
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
     // Clear error on edit
-    if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }))
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
   }
 
   function handleCheckbox(e) {
-    const { value, checked } = e.target
-    setForm(prev => ({
+    const { value, checked } = e.target;
+    setForm((prev) => ({
       ...prev,
       involvement: checked
         ? [...prev.involvement, value]
-        : prev.involvement.filter(v => v !== value),
-    }))
+        : prev.involvement.filter((v) => v !== value),
+    }));
   }
 
   /* ── Validation ───────────────────────────────────────────── */
   function validate() {
-    const next = {}
-    if (!form.firstName.trim())  next.firstName = 'First name is required.'
-    if (!form.lastName.trim())   next.lastName  = 'Last name is required.'
+    const next = {};
+    if (!form.firstName.trim()) next.firstName = "First name is required.";
+    if (!form.lastName.trim()) next.lastName = "Last name is required.";
     if (!form.email.trim()) {
-      next.email = 'Email address is required.'
+      next.email = "Email address is required.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      next.email = 'Please enter a valid email address.'
-    }
-    if (!form.zip.trim()) {
-      next.zip = 'Zip code is required.'
-    } else if (!/^\d{5}(-\d{4})?$/.test(form.zip.trim())) {
-      next.zip = 'Please enter a valid zip code.'
+      next.email = "Please enter a valid email address.";
     }
     if (form.phone && !/^[\d\s\-().+]{7,15}$/.test(form.phone)) {
-      next.phone = 'Please enter a valid phone number.'
+      next.phone = "Please enter a valid phone number.";
     }
-    return next
+    return next;
   }
 
   /* ── Submit ───────────────────────────────────────────────── */
-  function handleSubmit(e) {
-    e.preventDefault()
-    const validationErrors = validate()
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const validationErrors = validate();
     if (Object.keys(validationErrors).length) {
-      setErrors(validationErrors)
+      setErrors(validationErrors);
       // Scroll to first error
-      const firstKey = Object.keys(validationErrors)[0]
-      document.getElementById(`field-${firstKey}`)?.focus()
-      return
+      const firstKey = Object.keys(validationErrors)[0];
+      document.getElementById(`field-${firstKey}`)?.focus();
+      return;
     }
-    // TODO: wire up to backend / email service
-    console.log('Volunteer form submitted:', form)
-    setSubmitted(true)
+    
+    setIsSubmitting(true);
+    
+    try {
+      // Prepare form data for Web3Forms
+      const formData = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        name: `${form.firstName} ${form.lastName}`,
+        email: form.email,
+        phone: form.phone || "Not provided",
+        subject: form.subject || `New Volunteer: ${form.firstName} ${form.lastName}`,
+        message: `
+Name: ${form.firstName} ${form.lastName}
+Email: ${form.email}
+Phone: ${form.phone || "Not provided"}
+Involvement: ${form.involvement.length > 0 ? form.involvement.join(", ") : "Not specified"}
+
+${form.subject ? `Subject: ${form.subject}\n` : ""}
+${form.message ? `Message:\n${form.message}` : "No additional message"}
+        `.trim(),
+        // Additional fields for tracking
+        involvement: form.involvement.join(", "),
+        from_name: `${form.firstName} ${form.lastName}`,
+        // Set redirect to false to handle response in JS
+        redirect: false,
+      };
+
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setSubmitResult({ success: true });
+        setForm(INITIAL_STATE);
+      } else {
+        setSubmitResult({ 
+          success: false, 
+          message: result.message || "Something went wrong. Please try again." 
+        });
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      setSubmitResult({ 
+        success: false, 
+        message: "Failed to submit form. Please check your internet connection and try again." 
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   function handleReset() {
-    setForm(INITIAL_STATE)
-    setErrors({})
-    setSubmitted(false)
+    setForm(INITIAL_STATE);
+    setErrors({});
+    setSubmitResult(null);
   }
 
   /* ── Success state ────────────────────────────────────────── */
-  if (submitted) {
+  if (submitResult?.success) {
     return (
-      <section className="volunteer-section" id="volunteer" aria-labelledby="volunteer-heading">
+      <section
+        className="volunteer-section"
+        id="volunteer"
+        aria-labelledby="volunteer-heading"
+      >
         <div className="volunteer-inner container">
           <div className="volunteer-success" role="status" aria-live="polite">
-            <span className="success-icon" aria-hidden="true">✓</span>
+            <span className="success-icon" aria-hidden="true">
+              ✓
+            </span>
             <h2 className="success-heading">You're on the Team!</h2>
             <p className="success-body">
               Thank you for stepping up to support Brandon Oliver's campaign.
@@ -101,14 +158,17 @@ export default function Volunteer() {
           </div>
         </div>
       </section>
-    )
+    );
   }
 
   /* ── Form ─────────────────────────────────────────────────── */
   return (
-    <section className="volunteer-section" id="volunteer" aria-labelledby="volunteer-heading">
+    <section
+      className="volunteer-section"
+      id="volunteer"
+      aria-labelledby="volunteer-heading"
+    >
       <div className="volunteer-inner container">
-
         {/* Header */}
         <div className="volunteer-header">
           <p className="section-eyebrow">Volunteer</p>
@@ -127,25 +187,36 @@ export default function Volunteer() {
           noValidate
           aria-label="Volunteer sign-up form"
         >
-
+          {/* Show submission error if any */}
+          {submitResult?.success === false && (
+            <div className="form-error-banner" role="alert">
+              <p>{submitResult.message}</p>
+            </div>
+          )}
+          
           {/* ── Name ── */}
           <fieldset className="form-fieldset">
             <legend className="form-legend">Name</legend>
             <div className="form-row">
               <div className="form-group">
                 <label htmlFor="field-firstName" className="form-label">
-                  First Name <span className="required-mark" aria-hidden="true">*</span>
+                  First Name{" "}
+                  <span className="required-mark" aria-hidden="true">
+                    *
+                  </span>
                 </label>
                 <input
                   id="field-firstName"
                   name="firstName"
                   type="text"
-                  className={`form-input${errors.firstName ? ' is-error' : ''}`}
+                  className={`form-input${errors.firstName ? " is-error" : ""}`}
                   value={form.firstName}
                   onChange={handleChange}
                   autoComplete="given-name"
                   aria-required="true"
-                  aria-describedby={errors.firstName ? 'err-firstName' : undefined}
+                  aria-describedby={
+                    errors.firstName ? "err-firstName" : undefined
+                  }
                   placeholder="Jane"
                 />
                 {errors.firstName && (
@@ -157,18 +228,23 @@ export default function Volunteer() {
 
               <div className="form-group">
                 <label htmlFor="field-lastName" className="form-label">
-                  Last Name <span className="required-mark" aria-hidden="true">*</span>
+                  Last Name{" "}
+                  <span className="required-mark" aria-hidden="true">
+                    *
+                  </span>
                 </label>
                 <input
                   id="field-lastName"
                   name="lastName"
                   type="text"
-                  className={`form-input${errors.lastName ? ' is-error' : ''}`}
+                  className={`form-input${errors.lastName ? " is-error" : ""}`}
                   value={form.lastName}
                   onChange={handleChange}
                   autoComplete="family-name"
                   aria-required="true"
-                  aria-describedby={errors.lastName ? 'err-lastName' : undefined}
+                  aria-describedby={
+                    errors.lastName ? "err-lastName" : undefined
+                  }
                   placeholder="Smith"
                 />
                 {errors.lastName && (
@@ -186,18 +262,21 @@ export default function Volunteer() {
 
             <div className="form-group">
               <label htmlFor="field-email" className="form-label">
-                Email Address <span className="required-mark" aria-hidden="true">*</span>
+                Email Address{" "}
+                <span className="required-mark" aria-hidden="true">
+                  *
+                </span>
               </label>
               <input
                 id="field-email"
                 name="email"
                 type="email"
-                className={`form-input${errors.email ? ' is-error' : ''}`}
+                className={`form-input${errors.email ? " is-error" : ""}`}
                 value={form.email}
                 onChange={handleChange}
                 autoComplete="email"
                 aria-required="true"
-                aria-describedby={errors.email ? 'err-email' : undefined}
+                aria-describedby={errors.email ? "err-email" : undefined}
                 placeholder="jane@example.com"
               />
               {errors.email && (
@@ -209,31 +288,6 @@ export default function Volunteer() {
 
             <div className="form-row">
               <div className="form-group">
-                <label htmlFor="field-zip" className="form-label">
-                  Zip Code <span className="required-mark" aria-hidden="true">*</span>
-                </label>
-                <input
-                  id="field-zip"
-                  name="zip"
-                  type="text"
-                  inputMode="numeric"
-                  className={`form-input${errors.zip ? ' is-error' : ''}`}
-                  value={form.zip}
-                  onChange={handleChange}
-                  autoComplete="postal-code"
-                  aria-required="true"
-                  aria-describedby={errors.zip ? 'err-zip' : undefined}
-                  placeholder="12345"
-                  maxLength={10}
-                />
-                {errors.zip && (
-                  <p id="err-zip" className="field-error" role="alert">
-                    {errors.zip}
-                  </p>
-                )}
-              </div>
-
-              <div className="form-group">
                 <label htmlFor="field-phone" className="form-label">
                   Phone
                   <span className="optional-mark"> (optional)</span>
@@ -242,11 +296,11 @@ export default function Volunteer() {
                   id="field-phone"
                   name="phone"
                   type="tel"
-                  className={`form-input${errors.phone ? ' is-error' : ''}`}
+                  className={`form-input${errors.phone ? " is-error" : ""}`}
                   value={form.phone}
                   onChange={handleChange}
                   autoComplete="tel"
-                  aria-describedby={errors.phone ? 'err-phone' : undefined}
+                  aria-describedby={errors.phone ? "err-phone" : undefined}
                   placeholder="(555) 555-5555"
                 />
                 {errors.phone && (
@@ -321,15 +375,17 @@ export default function Volunteer() {
           {/* ── Submit ── */}
           <div className="form-footer">
             <p className="required-note">
-              <span className="required-mark" aria-hidden="true">*</span> Required fields
+              <span className="required-mark" aria-hidden="true">
+                *
+              </span>{" "}
+              Required fields
             </p>
-            <button type="submit" className="btn btn-primary submit-btn">
-              Submit
+            <button type="submit" className="btn btn-primary submit-btn" disabled={isSubmitting}>
+              {isSubmitting ? "Submitting..." : "Submit"}
             </button>
           </div>
-
         </form>
       </div>
     </section>
-  )
+  );
 }

@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import logo from "../../assets/logo.jpeg";
 import "./Header.css";
 
 const NAV_LINKS = [
@@ -11,6 +13,32 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const triggerRef = useRef(null);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  /* Handle navigation to home page sections */
+  const handleSectionClick = (e, href) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    
+    // If we're not on the home page, navigate to home first
+    if (location.pathname !== '/') {
+      navigate('/');
+      // Wait for navigation to complete, then scroll to section
+      setTimeout(() => {
+        const element = document.querySelector(href);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    } else {
+      // Already on home page, just scroll to section
+      const element = document.querySelector(href);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
 
   /* Close menu when clicking outside */
   useEffect(() => {
@@ -48,24 +76,23 @@ export default function Header() {
     <header className="site-header" role="banner">
       <div className="header-inner container">
         {/* Brand */}
-        <a
-          href="#top"
+        <Link
+          to="/"
           className="brand"
           aria-label="Brandon Oliver for Judge — home"
         >
-          <span className="brand-icon" aria-hidden="true">
-            ⚖
-          </span>
-          <span className="brand-text">
-            <span className="brand-name">Brandon Oliver</span>
-            <span className="brand-title">for Judge</span>
-          </span>
-        </a>
+          <img src={logo} alt="Oliver for Judge" className="brand-logo" />
+        </Link>
 
         {/* Desktop nav */}
         <nav className="desktop-nav" aria-label="Primary navigation">
           {NAV_LINKS.map(({ label, href }) => (
-            <a key={label} href={href} className="nav-link">
+            <a 
+              key={label} 
+              href={href} 
+              className="nav-link"
+              onClick={(e) => handleSectionClick(e, href)}
+            >
               {label}
             </a>
           ))}
@@ -101,18 +128,11 @@ export default function Header() {
             key={label}
             href={href}
             className="mobile-link"
-            onClick={() => setMenuOpen(false)}
+            onClick={(e) => handleSectionClick(e, href)}
           >
             {label}
           </a>
         ))}
-        <a
-          href="#donate"
-          className="mobile-cta"
-          onClick={() => setMenuOpen(false)}
-        >
-          Donate
-        </a>
       </nav>
     </header>
   );

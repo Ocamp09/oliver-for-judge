@@ -5,7 +5,7 @@
   background: var(--bg);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  padding-block: 80px;
+  padding-block: 48px;
 }
 
 .volunteer-inner {
@@ -35,7 +35,7 @@
   font-size: 16px;
   color: var(--text);
   line-height: 1.7;
-  margin-bottom: 48px;
+  margin-bottom: 32px;
   max-width: 520px;
 }
 
@@ -49,14 +49,25 @@
   padding: 40px;
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 32px;
+}
+
+.form-error-banner {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  padding: 16px;
+  color: #fca5a5;
+  font-size: 14px;
+  text-align: center;
 }
 
 /* ── Fieldsets ────────────────────────────────────────────── */
 .form-fieldset {
-  border: none;
+  border: none !important;
   padding: 0;
-  margin: 0 0 36px;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .form-fieldset:last-of-type {
@@ -71,8 +82,6 @@
   margin-bottom: 20px;
   display: block;
   width: 100%;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 10px;
 }
 
 .legend-sub {
@@ -173,7 +182,7 @@
 }
 
 .field-error::before {
-  content: '⚠';
+  content: "⚠";
   font-size: 12px;
 }
 
@@ -232,7 +241,7 @@
 }
 
 .checkbox-input:checked + .checkbox-custom::after {
-  content: '';
+  content: "";
   display: block;
   width: 5px;
   height: 9px;
@@ -271,8 +280,7 @@
   justify-content: space-between;
   gap: 16px;
   margin-top: 36px;
-  padding-top: 28px;
-  border-top: 1px solid var(--border);
+  padding-top: 0;
   flex-wrap: wrap;
 }
 
@@ -382,7 +390,7 @@
 
 @media (max-width: 480px) {
   .volunteer-section {
-    padding-block: 56px;
+    padding-block: 36px;
   }
 
   .volunteer-form {
