@@ -1,15 +1,20 @@
-import './Donate.css'
-import donateQr from '../../assets/donate-qr.png'
+import "./Donate.css";
+import donateQr from "../../assets/donate-qr.png";
 
 export default function Donate() {
   return (
-    <section className="donate-section" id="donate" aria-labelledby="donate-heading">
+    <section
+      className="donate-section"
+      id="donate"
+      aria-labelledby="donate-heading"
+    >
       <div className="donate-inner container">
-
         {/* Header */}
         <div className="donate-header">
           <p className="section-eyebrow">Contribute</p>
-          <h2 className="donate-heading" id="donate-heading">Support the Campaign</h2>
+          <h2 className="donate-heading" id="donate-heading">
+            Support the Campaign
+          </h2>
           <p className="donate-subhead">
             Your contribution helps us reach more voters and spread the message
             of fair, impartial justice for everyone.
@@ -18,13 +23,13 @@ export default function Donate() {
 
         {/* Three-column row */}
         <div className="donate-grid">
-
           {/* ── Online ── */}
           <div className="donate-card">
             <div className="donate-card-label">Online</div>
             <h3 className="donate-card-title">Contribute via Act Blue</h3>
             <p className="donate-card-desc">
-              Secure online donations processed through Act Blue, our trusted fundraising platform.
+              Secure online donations processed through Act Blue, our trusted
+              fundraising platform.
             </p>
             <div className="donate-online-row">
               <a
@@ -51,12 +56,16 @@ export default function Donate() {
             <div className="donate-card-label">By Mail</div>
             <h3 className="donate-card-title">Send a Check</h3>
             <p className="donate-card-desc">
-              Make checks payable to <strong>Oliver for Judge</strong> and mail to:
+              Make checks payable to <strong>Oliver for Judge</strong> and mail
+              to:
             </p>
             <address className="donate-address">
-              <strong>Steve Vacco, Treasurer</strong><br />
-              Oliver for Judge<br />
-              1059 Gulf Rd.<br />
+              <strong>Steve Vacco, Treasurer</strong>
+              <br />
+              Oliver for Judge
+              <br />
+              1059 Gulf Rd.
+              <br />
               Elyria, OH 44035
             </address>
             <p className="donate-no-corp">No corporate checks, please.</p>
@@ -78,15 +87,14 @@ export default function Donate() {
               </div>
             </div>
             <p className="limits-note">
-              Contributions are limited by Ohio campaign finance law. All donations are publicly reported.
+              Contributions are limited by Ohio campaign finance law. All
+              donations are publicly reported.
             </p>
           </div>
-
         </div>
 
         <p className="donate-disclaimer">Paid for by Oliver for Judge</p>
-
       </div>
     </section>
-  )
+  );
 }

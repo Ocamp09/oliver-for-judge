@@ -148,7 +148,8 @@ export default function About() {
         nextIndex = (currentIndex + 1) % SECTION_TABS.length;
         break;
       case "ArrowLeft":
-        nextIndex = (currentIndex - 1 + SECTION_TABS.length) % SECTION_TABS.length;
+        nextIndex =
+          (currentIndex - 1 + SECTION_TABS.length) % SECTION_TABS.length;
         break;
       case "Home":
         nextIndex = 0;
@@ -237,14 +238,14 @@ export default function About() {
         </div>
 
         {/* CTA row */}
-        <div className="about-cta-row">
+        {/* <div className="about-cta-row">
           <a href="#volunteer" className="btn btn-outline">
             Join Our Team
           </a>
           <a href="#donate" className="btn btn-primary">
             Support Brandon
           </a>
-        </div>
+        </div> */}
       </div>
     </section>
   );

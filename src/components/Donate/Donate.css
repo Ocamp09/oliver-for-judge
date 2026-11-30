@@ -238,6 +238,10 @@
     grid-column: auto;
   }
 
+  .donate-card--limits {
+    order: -1;
+  }
+
   .donate-online-row {
     flex-direction: column;
     align-items: stretch;

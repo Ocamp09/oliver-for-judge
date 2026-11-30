@@ -12,7 +12,6 @@ const INITIAL_STATE = {
   email: "",
   phone: "",
   involvement: [],
-  subject: "",
   message: "",
 };
 
@@ -80,14 +79,13 @@ export default function Volunteer() {
         name: `${form.firstName} ${form.lastName}`,
         email: form.email,
         phone: form.phone || "Not provided",
-        subject: form.subject || `New Volunteer: ${form.firstName} ${form.lastName}`,
+        subject: `New Volunteer: ${form.firstName} ${form.lastName}`,
         message: `
 Name: ${form.firstName} ${form.lastName}
 Email: ${form.email}
 Phone: ${form.phone || "Not provided"}
 Involvement: ${form.involvement.length > 0 ? form.involvement.join(", ") : "Not specified"}
 
-${form.subject ? `Subject: ${form.subject}\n` : ""}
 ${form.message ? `Message:\n${form.message}` : "No additional message"}
         `.trim(),
         // Additional fields for tracking
@@ -260,33 +258,33 @@ ${form.message ? `Message:\n${form.message}` : "No additional message"}
           <fieldset className="form-fieldset">
             <legend className="form-legend">Contact</legend>
 
-            <div className="form-group">
-              <label htmlFor="field-email" className="form-label">
-                Email Address{" "}
-                <span className="required-mark" aria-hidden="true">
-                  *
-                </span>
-              </label>
-              <input
-                id="field-email"
-                name="email"
-                type="email"
-                className={`form-input${errors.email ? " is-error" : ""}`}
-                value={form.email}
-                onChange={handleChange}
-                autoComplete="email"
-                aria-required="true"
-                aria-describedby={errors.email ? "err-email" : undefined}
-                placeholder="jane@example.com"
-              />
-              {errors.email && (
-                <p id="err-email" className="field-error" role="alert">
-                  {errors.email}
-                </p>
-              )}
-            </div>
-
             <div className="form-row">
+              <div className="form-group">
+                <label htmlFor="field-email" className="form-label">
+                  Email Address{" "}
+                  <span className="required-mark" aria-hidden="true">
+                    *
+                  </span>
+                </label>
+                <input
+                  id="field-email"
+                  name="email"
+                  type="email"
+                  className={`form-input${errors.email ? " is-error" : ""}`}
+                  value={form.email}
+                  onChange={handleChange}
+                  autoComplete="email"
+                  aria-required="true"
+                  aria-describedby={errors.email ? "err-email" : undefined}
+                  placeholder="jane@example.com"
+                />
+                {errors.email && (
+                  <p id="err-email" className="field-error" role="alert">
+                    {errors.email}
+                  </p>
+                )}
+              </div>
+
               <div className="form-group">
                 <label htmlFor="field-phone" className="form-label">
                   Phone
@@ -340,22 +338,6 @@ ${form.message ? `Message:\n${form.message}` : "No additional message"}
             <legend className="form-legend">Message</legend>
 
             <div className="form-group">
-              <label htmlFor="field-subject" className="form-label">
-                Subject
-                <span className="optional-mark"> (optional)</span>
-              </label>
-              <input
-                id="field-subject"
-                name="subject"
-                type="text"
-                className="form-input"
-                value={form.subject}
-                onChange={handleChange}
-                placeholder="How can you help?"
-              />
-            </div>
-
-            <div className="form-group">
               <label htmlFor="field-message" className="form-label">
                 Message
                 <span className="optional-mark"> (optional)</span>
@@ -366,8 +348,8 @@ ${form.message ? `Message:\n${form.message}` : "No additional message"}
                 className="form-textarea"
                 value={form.message}
                 onChange={handleChange}
-                rows={5}
-                placeholder="Tell us more about how you'd like to get involved…"
+                rows={3}
+                placeholder="Optional: tell us how you'd like to help."
               />
             </div>
           </fieldset>
