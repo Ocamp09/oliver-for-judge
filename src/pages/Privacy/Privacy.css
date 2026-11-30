@@ -1,5 +1,5 @@
 .privacy-page {
-  min-height: 100vh;
+  flex: 1 0 auto;
   padding: calc(var(--header-h) + 40px) 20px 60px;
   background: var(--bg);
 }
