@@ -151,7 +151,7 @@
   grid-column: 4;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -161,7 +161,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
 }
 
@@ -169,8 +169,8 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 10px;
-  padding: 7px 12px;
+  gap: 8px;
+  padding: 5px 10px;
   border-radius: 8px;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -179,7 +179,7 @@
     background 0.2s,
     border-color 0.2s,
     transform 0.2s;
-  min-height: 40px;
+  min-height: 36px;
 }
 
 .footer-social-link:hover {
@@ -189,7 +189,7 @@
 }
 
 .social-icon {
-  font-size: 20px;
+  font-size: 18px;
   color: var(--gold-light);
   flex-shrink: 0;
   transition: color 0.2s;
@@ -200,7 +200,7 @@
 }
 
 .social-username {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text);
   font-weight: 500;
   white-space: nowrap;
