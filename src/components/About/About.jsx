@@ -1,5 +1,4 @@
 import { useState } from "react";
-import headshot from "../../assets/headshot.jpg";
 import "./About.css";
 
 /* ── Bio content ─────────────────────────────────────────────
@@ -141,6 +140,32 @@ const SECTION_TABS = [
 export default function About() {
   const [activeTab, setActiveTab] = useState("experience");
 
+  function handleTabKeyDown(event, currentIndex) {
+    let nextIndex;
+
+    switch (event.key) {
+      case "ArrowRight":
+        nextIndex = (currentIndex + 1) % SECTION_TABS.length;
+        break;
+      case "ArrowLeft":
+        nextIndex = (currentIndex - 1 + SECTION_TABS.length) % SECTION_TABS.length;
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = SECTION_TABS.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    const nextTab = SECTION_TABS[nextIndex];
+    setActiveTab(nextTab.id);
+    document.getElementById(`tab-${nextTab.id}`)?.focus();
+  }
+
   return (
     <section
       className="about-section"
@@ -161,64 +186,54 @@ export default function About() {
           <div className="about-divider" aria-hidden="true" />
         </div>
 
-        {/* Two-column layout: Bio + Headshot */}
-        <div className="about-layout">
-          {/* Left: Bio with tabs */}
-          <div className="about-content">
-            {/* Tab Navigation */}
-            <div
-              className="about-tabs"
-              role="tablist"
-              aria-label="About sections"
-            >
-              {SECTION_TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  role="tab"
-                  aria-selected={activeTab === tab.id}
-                  aria-controls={`${tab.id}-panel`}
-                  className={`about-tab ${
-                    activeTab === tab.id ? "is-active" : ""
-                  }`}
-                  onClick={() => setActiveTab(tab.id)}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Tab Content */}
-            {SECTION_TABS.map((tab) => (
-              <div
+        <div className="about-content">
+          {/* Tab Navigation */}
+          <div
+            className="about-tabs"
+            role="tablist"
+            aria-label="About sections"
+          >
+            {SECTION_TABS.map((tab, index) => (
+              <button
                 key={tab.id}
-                id={`${tab.id}-panel`}
-                role="tabpanel"
-                aria-labelledby={`tab-${tab.id}`}
-                className={`about-tab-panel ${
+                id={`tab-${tab.id}`}
+                role="tab"
+                type="button"
+                aria-selected={activeTab === tab.id}
+                aria-controls={`${tab.id}-panel`}
+                tabIndex={activeTab === tab.id ? 0 : -1}
+                className={`about-tab ${
                   activeTab === tab.id ? "is-active" : ""
                 }`}
+                onClick={() => setActiveTab(tab.id)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
               >
-                <div className="about-bio">
-                  {tab.content.map((text, i) => (
-                    <p key={i} className="about-paragraph">
-                      {text.trim()}
-                    </p>
-                  ))}
-                </div>
-              </div>
+                {tab.label}
+              </button>
             ))}
           </div>
 
-          {/* Right: Headshot */}
-          {/* <div className="about-photo-wrap">
-            <div className="about-photo-frame">
-              <img
-                src={headshot}
-                alt="Brandon Oliver, candidate for Judge"
-                className="about-photo"
-              />
+          {/* Tab Content */}
+          {SECTION_TABS.map((tab) => (
+            <div
+              key={tab.id}
+              id={`${tab.id}-panel`}
+              role="tabpanel"
+              aria-labelledby={`tab-${tab.id}`}
+              tabIndex={0}
+              className={`about-tab-panel ${
+                activeTab === tab.id ? "is-active" : ""
+              }`}
+            >
+              <div className="about-bio">
+                {tab.content.map((text, i) => (
+                  <p key={i} className="about-paragraph">
+                    {text.trim()}
+                  </p>
+                ))}
+              </div>
             </div>
-          </div> */}
+          ))}
         </div>
 
         {/* CTA row */}

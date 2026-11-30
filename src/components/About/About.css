@@ -53,37 +53,9 @@
 }
 
 /* ── Two-column Layout ───────────────────────────────────── */
-.about-layout {
-  /* display: grid;
-  grid-template-columns: 1fr 380px;
-  gap: 60px; */
-  align-items: start;
-  margin-bottom: 60px;
-}
-
 .about-content {
   min-width: 0;
-}
-
-/* ── Headshot (right side) ───────────────────────────────── */
-.about-photo-wrap {
-  position: sticky;
-  top: 100px;
-}
-
-.about-photo-frame {
-  border-radius: 12px;
-  overflow: hidden;
-  border: 3px solid var(--gold-border);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-}
-
-.about-photo {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-  aspect-ratio: 3 / 4;
+  margin-bottom: 60px;
 }
 
 /* ── Tab Navigation ──────────────────────────────────────── */
@@ -110,6 +82,11 @@
 
 .about-tab:hover {
   color: var(--gold);
+}
+
+.about-tab:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
 }
 
 .about-tab.is-active {
@@ -162,28 +139,13 @@
 /* Reuse .btn classes from Hero.css via global scope */
 
 /* ── Responsive ───────────────────────────────────────────── */
-@media (max-width: 1024px) {
-  .about-layout {
-    grid-template-columns: 1fr 320px;
-    gap: 40px;
-  }
-}
-
 @media (max-width: 768px) {
   .about-section {
     padding-block: 36px;
   }
 
-  .about-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
+  .about-content {
     margin-bottom: 48px;
-  }
-
-  .about-photo-wrap {
-    position: static;
-    max-width: 400px;
-    margin-inline: auto;
   }
 
   .about-cta-row {
@@ -201,7 +163,4 @@
     margin-bottom: 40px;
   }
 
-  .about-photo-wrap {
-    max-width: 100%;
-  }
 }

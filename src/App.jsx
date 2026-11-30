@@ -1,6 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import {
   BrowserRouter as Router,
+  Navigate,
   Routes,
   Route,
   useLocation,
@@ -14,7 +15,6 @@ import Footer    from './components/Footer/Footer'
 import Privacy   from './pages/Privacy/Privacy'
 import Home      from './pages/Home/Home'
 import Events    from './pages/Events/Events'
-import AboutPage from './pages/AboutPage/AboutPage'
 import './App.css'
 
 function scrollToPosition(scrollArea, top) {
@@ -123,7 +123,7 @@ export default function App() {
         >
           <Routes>
             <Route path="/"        element={<MainPage />} />
-            <Route path="/about"   element={<AboutPage />} />
+            <Route path="/about"   element={<Navigate to="/#about" replace />} />
             <Route path="/events"  element={<Events />} />
             <Route path="/privacy" element={<Privacy />} />
           </Routes>

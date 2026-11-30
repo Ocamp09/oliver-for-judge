@@ -243,14 +243,8 @@
     align-items: stretch;
   }
 
-  .donate-qr-wrap {
-    flex-direction: row;
-    justify-content: center;
-    gap: 14px;
-    align-items: center;
-  }
-
   .donate-qr-caption {
     font-size: 13px;
+    text-align: center;
   }
 }

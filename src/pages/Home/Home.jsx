@@ -20,7 +20,6 @@ export default function Home() {
 
         {/* Two-column: text + headshot */}
         <div className="home-layout">
-
           <div className="home-body">
             <p className="home-paragraph">
               Brandon G. Oliver is running for Judge of the Elyria Municipal Court in 2027.
@@ -82,7 +81,6 @@ export default function Home() {
             </div>
             <p className="home-photo-caption">Magistrate, Lorain County Juvenile Court</p>
           </div>
-
         </div>
 
         <div className="home-cta-row">
