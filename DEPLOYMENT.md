@@ -158,9 +158,8 @@ https://[your-username].github.io/oliver-for-judge/
 - Test locally first with `npm run dev`
 
 ### 404 on page refresh?
-- GitHub Pages doesn't support client-side routing by default
-- Add a `404.html` that redirects to `index.html` (optional)
-- Or use hash routing instead of browser routing
+- GitHub Pages doesn't support client-side routing by default. This project includes `public/404.html` to send missing routes back to the app root, and `src/main.jsx` restores the requested path before React Router starts.
+- After building, confirm `dist/404.html` exists. Deploy the build, then test direct refreshes on `/privacy` and `/events`.
 
 ### Custom Domain
 This repository deploys through `.github/workflows/deploy.yml` using GitHub Actions. For this publishing method, GitHub ignores `CNAME` files in the build artifact; configure the domain in GitHub Pages settings instead.
