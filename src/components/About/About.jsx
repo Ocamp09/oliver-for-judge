@@ -210,7 +210,7 @@ export default function About() {
           </div>
 
           {/* Right: Headshot */}
-          <div className="about-photo-wrap">
+          {/* <div className="about-photo-wrap">
             <div className="about-photo-frame">
               <img
                 src={headshot}
@@ -218,7 +218,7 @@ export default function About() {
                 className="about-photo"
               />
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* CTA row */}

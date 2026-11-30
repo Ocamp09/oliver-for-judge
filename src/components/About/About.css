@@ -6,12 +6,12 @@
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   padding-block: 48px;
-  scroll-margin-top: calc(var(--header-h) + 1px);
+  scroll-margin-top: 1px;
 }
 
 .about-container {
   max-width: 1200px;
-}/* ── Header (centered) ───────────────────────────────────── */
+} /* ── Header (centered) ───────────────────────────────────── */
 .about-header {
   text-align: center;
   margin-bottom: 40px;
@@ -54,9 +54,9 @@
 
 /* ── Two-column Layout ───────────────────────────────────── */
 .about-layout {
-  display: grid;
+  /* display: grid;
   grid-template-columns: 1fr 380px;
-  gap: 60px;
+  gap: 60px; */
   align-items: start;
   margin-bottom: 60px;
 }

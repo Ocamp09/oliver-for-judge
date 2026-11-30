@@ -4,8 +4,8 @@ import './Footer.css'
 
 const FOOTER_LINKS = {
   Info: [
-    { label: 'Home',    href: '/',        type: 'route' },
-    { label: 'About',   href: '/about',   type: 'route' },
+    { label: 'Home',    href: '/',        type: 'top' },
+    { label: 'About',   href: '#about',   type: 'section' },
     { label: 'Events',  href: '/events',  type: 'route' },
     { label: 'Privacy', href: '/privacy', type: 'route' },
   ],
@@ -53,15 +53,24 @@ export default function Footer() {
   const navigate  = useNavigate()
   const location  = useLocation()
 
-  const handleSectionClick = (e, href) => {
+  const handleScrollLinkClick = (e, link) => {
     e.preventDefault()
-    if (location.pathname !== '/') {
-      navigate('/')
-      setTimeout(() => {
-        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
-      }, 100)
+
+    if (link.type === 'top') {
+      if (location.pathname !== '/' || location.hash) {
+        navigate('/')
+      } else {
+        document
+          .getElementById('app-scroll-area')
+          ?.scrollTo({ top: 0, behavior: 'auto' })
+      }
+      return
+    }
+
+    if (location.pathname === '/' && location.hash === link.href) {
+      document.getElementById(link.href.slice(1))?.scrollIntoView()
     } else {
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+      navigate({ pathname: '/', hash: link.href })
     }
   }
 
@@ -103,7 +112,9 @@ export default function Footer() {
                       <a
                         href={href}
                         className="footer-link"
-                        onClick={(e) => handleSectionClick(e, href)}
+                        onClick={(e) =>
+                          handleScrollLinkClick(e, { href, type })
+                        }
                       >
                         {label}
                       </a>

@@ -2,9 +2,68 @@
 .app-layout {
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.app-scroll-area {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.app-scroll-area:hover,
+.app-scroll-area.is-scrolling {
+  scrollbar-color: #6b7280 var(--bg);
+}
+
+.app-scroll-area::-webkit-scrollbar {
+  width: 14px;
+  height: 12px;
+}
+
+.app-scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-scroll-area::-webkit-scrollbar-thumb {
+  background: transparent;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  transition: background-color 0.15s ease;
+}
+
+.app-scroll-area:hover::-webkit-scrollbar-track,
+.app-scroll-area.is-scrolling::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+.app-scroll-area:hover::-webkit-scrollbar-thumb,
+.app-scroll-area.is-scrolling::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-color: var(--bg);
+}
+
+.app-scroll-area::-webkit-scrollbar-thumb:hover,
+.app-scroll-area.is-scrolling::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
 }
 
 main {
   flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-scroll-area {
+    scroll-behavior: auto;
+  }
 }

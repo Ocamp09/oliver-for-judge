@@ -16,44 +16,31 @@ export default function Header({ theme, toggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const triggerRef = useRef(null);
-  const pendingScrollRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
 
-  useEffect(() => {
-    if (location.pathname !== "/" || pendingScrollRef.current === null) return;
-
-    const target = pendingScrollRef.current;
-    pendingScrollRef.current = null;
-
-    if (target) {
-      document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  }, [location.pathname]);
-
-  /* Handle clicks that may need a section scroll */
+  /* Update the URL so ScrollManager can handle the destination. */
   const handleNavClick = (e, link) => {
     e.preventDefault();
     setMenuOpen(false);
 
     if (link.type === "top") {
-      if (location.pathname !== "/") {
-        pendingScrollRef.current = "";
+      if (location.pathname !== "/" || location.hash) {
         navigate("/");
       } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        document
+          .getElementById("app-scroll-area")
+          ?.scrollTo({ top: 0, behavior: "auto" });
       }
       return;
     }
 
-    if (location.pathname !== "/") {
-      pendingScrollRef.current = link.href;
-      navigate("/");
-    } else {
-      document.querySelector(link.href)?.scrollIntoView({ behavior: "smooth" });
+    if (location.pathname === "/" && location.hash === link.href) {
+      document.getElementById(link.href.slice(1))?.scrollIntoView();
+      return;
     }
+
+    navigate({ pathname: "/", hash: link.href });
   };
 
   /* Close menu when clicking outside */
@@ -80,11 +67,14 @@ export default function Header({ theme, toggleTheme }) {
     return () => document.removeEventListener("keydown", handleKey);
   }, []);
 
-  /* Lock body scroll when mobile menu is open */
+  /* Lock page scrolling while the mobile menu is open */
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    const scrollArea = document.getElementById("app-scroll-area");
+    if (!scrollArea) return;
+
+    scrollArea.style.overflowY = menuOpen ? "hidden" : "";
     return () => {
-      document.body.style.overflow = "";
+      scrollArea.style.overflowY = "";
     };
   }, [menuOpen]);
 
