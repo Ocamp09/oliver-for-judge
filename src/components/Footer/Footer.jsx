@@ -99,7 +99,10 @@ export default function Footer() {
         {/* Link columns */}
         <nav className="footer-nav" aria-label="Footer navigation">
           {Object.entries(FOOTER_LINKS).map(([group, links]) => (
-            <div key={group} className="footer-col">
+            <div
+              key={group}
+              className={`footer-col footer-col-${group.toLowerCase()}`}
+            >
               <h3 className="footer-col-heading">{group}</h3>
               <ul className="footer-col-list">
                 {links.map(({ label, href, type }) => (
