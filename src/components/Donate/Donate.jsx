@@ -1,79 +1,90 @@
 import './Donate.css'
+import donateQr from '../../assets/donate-qr.png'
 
 export default function Donate() {
   return (
     <section className="donate-section" id="donate" aria-labelledby="donate-heading">
       <div className="donate-inner container">
-        
+
         {/* Header */}
         <div className="donate-header">
           <p className="section-eyebrow">Contribute</p>
-          <h2 className="donate-heading" id="donate-heading">
-            Support the Campaign
-          </h2>
+          <h2 className="donate-heading" id="donate-heading">Support the Campaign</h2>
           <p className="donate-subhead">
             Your contribution helps us reach more voters and spread the message
             of fair, impartial justice for everyone.
           </p>
         </div>
 
-        {/* Two-column layout */}
-        <div className="donate-content">
-          
-          {/* Act Blue Column */}
-          <div className="donate-method">
-            <h3 className="donate-method-title">Online Contribution</h3>
-            <p className="donate-method-desc">
-              Contribute securely through Act Blue, our trusted online fundraising platform.
+        {/* Three-column row */}
+        <div className="donate-grid">
+
+          {/* ── Online ── */}
+          <div className="donate-card">
+            <div className="donate-card-label">Online</div>
+            <h3 className="donate-card-title">Contribute via Act Blue</h3>
+            <p className="donate-card-desc">
+              Secure online donations processed through Act Blue, our trusted fundraising platform.
             </p>
-            <a
-              href="https://secure.actblue.com/donate/brandonoliverforjudge"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary donate-btn"
-            >
-              Donate via Act Blue
-            </a>
+            <div className="donate-online-row">
+              <a
+                href="https://secure.actblue.com/donate/brandonoliverforjudge"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary donate-btn"
+              >
+                Donate Now
+              </a>
+              <div className="donate-qr-wrap">
+                <img
+                  src={donateQr}
+                  alt="QR code — scan to donate via Act Blue"
+                  className="donate-qr-img"
+                />
+                <span className="donate-qr-caption">Scan to donate</span>
+              </div>
+            </div>
           </div>
 
-          {/* Direct Mail Column */}
-          <div className="donate-method">
-            <h3 className="donate-method-title">Direct Contribution</h3>
-            <p className="donate-method-desc">
-              Send your contribution by mail to:
+          {/* ── Mail ── */}
+          <div className="donate-card">
+            <div className="donate-card-label">By Mail</div>
+            <h3 className="donate-card-title">Send a Check</h3>
+            <p className="donate-card-desc">
+              Make checks payable to <strong>Oliver for Judge</strong> and mail to:
             </p>
-            <div className="donate-address">
-              <p><strong>Steve Vacco, Treasurer</strong></p>
-              <p>Oliver for Judge</p>
-              <p>1059 Gulf Rd.</p>
-              <p>Elyria, OH 44035</p>
+            <address className="donate-address">
+              <strong>Steve Vacco, Treasurer</strong><br />
+              Oliver for Judge<br />
+              1059 Gulf Rd.<br />
+              Elyria, OH 44035
+            </address>
+            <p className="donate-no-corp">No corporate checks, please.</p>
+          </div>
+
+          {/* ── Limits ── */}
+          <div className="donate-card donate-card--limits">
+            <div className="donate-card-label">Legal Limits</div>
+            <h3 className="donate-card-title">Contribution Limits</h3>
+            <div className="limits-row">
+              <div className="limit-block">
+                <span className="limit-amount">$800</span>
+                <span className="limit-label">Individual</span>
+              </div>
+              <div className="limits-divider" />
+              <div className="limit-block">
+                <span className="limit-amount">$5,000</span>
+                <span className="limit-label">Organization</span>
+              </div>
             </div>
+            <p className="limits-note">
+              Contributions are limited by Ohio campaign finance law. All donations are publicly reported.
+            </p>
           </div>
 
         </div>
 
-        {/* Campaign Contribution Limits */}
-        <div className="donation-limits">
-          <h3 className="limits-title">Campaign Contribution Limits</h3>
-          <div className="limits-content">
-            <div className="limit-item">
-              <span className="limit-label">Individual:</span>
-              <span className="limit-amount">$800</span>
-            </div>
-            <div className="limit-item">
-              <span className="limit-label">Organization:</span>
-              <span className="limit-amount">$5,000</span>
-            </div>
-            <div className="limit-note">
-              <p><strong>No corporate checks please</strong></p>
-            </div>
-          </div>
-        </div>
-
-        {/* Disclaimer */}
-        <p className="donate-disclaimer">
-          Paid for by Oliver for Judge
-        </p>
+        <p className="donate-disclaimer">Paid for by Oliver for Judge</p>
 
       </div>
     </section>

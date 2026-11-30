@@ -4,87 +4,88 @@ import './Footer.css'
 
 const FOOTER_LINKS = {
   Info: [
-    { label: 'About',   href: '#about', type: 'section' },
+    { label: 'Home',    href: '/',        type: 'route' },
+    { label: 'About',   href: '/about',   type: 'route' },
+    { label: 'Events',  href: '/events',  type: 'route' },
     { label: 'Privacy', href: '/privacy', type: 'route' },
-    { label: 'Contact', href: 'mailto:elect@brandonoliverforjudge', type: 'email' },
   ],
   Support: [
-    { label: 'Donate',    href: '#donate', type: 'section' },
+    { label: 'Donate',    href: '#donate',    type: 'section' },
     { label: 'Join Team', href: '#volunteer', type: 'section' },
   ],
 }
 
 const SOCIAL_LINKS = [
-  { 
-    label: 'Facebook', 
-    href: '#facebook',  // TODO: Add Facebook URL
-    icon: FaFacebook,
-    platform: 'facebook',
-    username: '@BrandonOliverForJudge'  // TODO: Replace with actual username
-  },
-  { 
-    label: 'Instagram', 
-    href: '#instagram',  // TODO: Add Instagram URL
-    icon: FaInstagram,
-    platform: 'instagram',
-    username: '@brandonoliverforjudge'  // TODO: Replace with actual username
-  },
-  { 
-    label: 'X (Twitter)', 
-    href: '#twitter',  // TODO: Add X/Twitter URL
+  {
+    label: 'X (Twitter)',
+    href: 'https://x.com/boliverforjudge',
     icon: FaXTwitter,
     platform: 'twitter',
-    username: '@BrandonOliver4J'  // TODO: Replace with actual username
+    username: '@boliverforjudge',
   },
-  { 
-    label: 'TikTok', 
-    href: '#tiktok',  // TODO: Add TikTok URL
+  {
+    label: 'Instagram',
+    href: 'https://instagram.com/brandonoliverforjudge',
+    icon: FaInstagram,
+    platform: 'instagram',
+    username: '@brandonoliverforjudge',
+  },
+  {
+    label: 'Facebook',
+    href: 'https://facebook.com/BrandonOliverForJudge',
+    icon: FaFacebook,
+    platform: 'facebook',
+    username: '@BrandonOliverForJudge',
+  },
+  {
+    label: 'TikTok',
+    href: '#tiktok',
     icon: FaTiktok,
     platform: 'tiktok',
-    username: '@brandonoliverforjudge'  // TODO: Replace with actual username
+    username: 'TikTok — TBD',
   },
 ]
 
 const CURRENT_YEAR = new Date().getFullYear()
 
+
 export default function Footer() {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate  = useNavigate()
+  const location  = useLocation()
 
   const handleSectionClick = (e, href) => {
-    e.preventDefault();
-    
-    // If we're not on the home page, navigate to home first
+    e.preventDefault()
     if (location.pathname !== '/') {
-      navigate('/');
-      // Wait for navigation to complete, then scroll to section
+      navigate('/')
       setTimeout(() => {
-        const element = document.querySelector(href);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
+        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+      }, 100)
     } else {
-      // Already on home page, just scroll to section
-      const element = document.querySelector(href);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
     }
-  };
+  }
 
   return (
     <footer className="site-footer" role="contentinfo">
       <div className="footer-inner container">
+
         {/* Brand */}
         <div className="footer-brand">
-          <span className="footer-brand-icon" aria-hidden="true">⚖</span>
-          <div className="footer-brand-text">
-            <span className="footer-brand-name">Brandon Oliver</span>
-            <span className="footer-brand-sub">for Judge</span>
+          <div className="footer-brand-lockup">
+            <img
+              src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/icon_small.svg`}
+              alt=""
+              className="footer-brand-logo"
+            />
+            <span className="footer-brand-name">
+              <span>BRANDON</span>
+              <span>OLIVER</span>
+            </span>
+            <span className="footer-brand-divider" aria-hidden="true" />
+            <span className="footer-brand-sub">FOR JUDGE</span>
           </div>
           <p className="footer-tagline">
-            Integrity. Experience. Justice for All.
+            Experience, Accountability, Community
           </p>
         </div>
 
@@ -97,19 +98,13 @@ export default function Footer() {
                 {links.map(({ label, href, type }) => (
                   <li key={label}>
                     {type === 'route' ? (
-                      <Link to={href} className="footer-link">
-                        {label}
-                      </Link>
-                    ) : type === 'section' ? (
-                      <a 
-                        href={href} 
+                      <Link to={href} className="footer-link">{label}</Link>
+                    ) : (
+                      <a
+                        href={href}
                         className="footer-link"
                         onClick={(e) => handleSectionClick(e, href)}
                       >
-                        {label}
-                      </a>
-                    ) : (
-                      <a href={href} className="footer-link">
                         {label}
                       </a>
                     )}
@@ -120,17 +115,19 @@ export default function Footer() {
           ))}
         </nav>
 
-        {/* Social Media */}
+        {/* Social */}
         <div className="footer-social">
           <h3 className="footer-col-heading">Follow Us</h3>
           <ul className="footer-social-list" aria-label="Social media links">
             {SOCIAL_LINKS.map(({ label, href, icon: Icon, platform, username }) => (
               <li key={platform}>
-                <a 
-                  href={href} 
+                <a
+                  href={href}
                   className="footer-social-link"
                   aria-label={`${label}: ${username}`}
                   title={`${label}: ${username}`}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                 >
                   <Icon className="social-icon" aria-hidden="true" />
                   <span className="social-username">{username}</span>
@@ -139,6 +136,7 @@ export default function Footer() {
             ))}
           </ul>
         </div>
+
       </div>
 
       {/* Bottom bar */}

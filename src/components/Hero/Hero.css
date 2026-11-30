@@ -17,7 +17,7 @@
 /* ── Large centered logo ──────────────────────────────────── */
 .hero-logo-wrap {
   width: 100%;
-  max-width: 800px;
+  max-width: 900px;
   display: flex;
   justify-content: center;
 }
@@ -31,7 +31,8 @@
 /* ── Content ──────────────────────────────────────────────── */
 .hero-content {
   text-align: center;
-  max-width: 600px;
+  width: 100%;
+  max-width: 900px;
 }
 
 .hero-eyebrow {
@@ -64,41 +65,6 @@
   font-size: clamp(16px, 2vw, 20px);
   color: var(--text);
   margin-bottom: 36px;
-  max-width: 420px;
-  font-style: italic;
-}
-
-.hero-eyebrow {
-  display: inline-block;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-  background: var(--gold-bg);
-  border: 1px solid var(--gold-border);
-  border-radius: 100px;
-  padding: 4px 14px;
-  margin-bottom: 20px;
-}
-
-.hero-heading {
-  font-size: clamp(36px, 5vw, 58px);
-  font-weight: 700;
-  color: var(--text-heading);
-  line-height: 1.1;
-  margin-bottom: 16px;
-}
-
-.hero-name {
-  color: var(--gold);
-}
-
-.hero-tagline {
-  font-size: clamp(16px, 2vw, 20px);
-  color: var(--text);
-  margin-bottom: 36px;
-  max-width: 420px;
   font-style: italic;
 }
 
@@ -106,6 +72,7 @@
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 /* ── Buttons ──────────────────────────────────────────────── */
@@ -122,13 +89,13 @@
 
 .btn-primary {
   background: var(--gold);
-  color: #0d0f14;
+  color: #fff;
 }
 .btn-primary:hover {
   background: var(--gold-light);
-  color: #0d0f14;
+  color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.3);
+  box-shadow: 0 6px 20px var(--gold-bg);
 }
 .btn-primary:disabled {
   background: var(--border);
@@ -160,13 +127,11 @@
   .hero-section {
     padding-block: 32px 24px;
   }
-
   .hero-inner {
     gap: 32px;
   }
-
   .hero-logo-wrap {
-    max-width: 600px;
+    max-width: 640px;
   }
 }
 
@@ -174,11 +139,9 @@
   .hero-section {
     padding-block: 28px 20px;
   }
-
   .hero-inner {
     gap: 24px;
   }
-
   .hero-logo-wrap {
     max-width: 100%;
   }

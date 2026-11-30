@@ -7,65 +7,89 @@
 }
 
 .footer-inner {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 48px;
-  padding-top: 56px;
-  padding-bottom: 48px;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 0.7fr)
+    minmax(0, 0.7fr)
+    minmax(0, 1.2fr);
+  column-gap: clamp(20px, 3.2vw, 40px);
+  row-gap: 32px;
+  padding-top: 48px;
+  padding-bottom: 40px;
 }
 
 /* ── Brand block ──────────────────────────────────────────── */
 .footer-brand {
+  grid-column: 1;
   display: flex;
   flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.footer-brand-lockup {
+  display: flex;
+  align-items: center;
   gap: 8px;
-  max-width: 280px;
+  min-height: 40px;
 }
 
-.footer-brand-icon {
-  font-size: 28px;
-  color: var(--gold);
-  line-height: 1;
-}
-
-.footer-brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
+.footer-brand-logo {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 6px;
+  flex-shrink: 0;
 }
 
 .footer-brand-name {
-  font-size: 17px;
-  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   color: var(--text-heading);
+  line-height: 1.05;
 }
 
 .footer-brand-sub {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--gold);
-  letter-spacing: 0.1em;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-heading);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.footer-brand-divider {
+  width: 2px;
+  height: 30px;
+  background: var(--gold);
+  flex-shrink: 0;
 }
 
 .footer-tagline {
   font-size: 14px;
   color: var(--text-muted);
-  margin-top: 4px;
   font-style: italic;
 }
 
 /* ── Nav columns ──────────────────────────────────────────── */
 .footer-nav {
-  display: flex;
-  gap: 64px;
+  grid-column: 2 / span 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  min-width: 0;
 }
 
 .footer-col {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
 }
 
 .footer-col-heading {
@@ -98,42 +122,47 @@
 
 /* ── Social Media ─────────────────────────────────────────── */
 .footer-social {
+  grid-column: 4;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
+  min-width: 0;
 }
 
 .footer-social-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
 }
 
 .footer-social-link {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 8px;
-  padding: 16px 12px;
+  gap: 12px;
+  padding: 10px 14px;
   border-radius: 8px;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   text-decoration: none;
-  transition: all 0.2s;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  min-height: 44px;
 }
 
 .footer-social-link:hover {
   background: var(--gold-bg);
   border-color: var(--gold-border);
-  transform: translateY(-2px);
+  transform: translateX(3px);
 }
 
 .social-icon {
-  font-size: 28px;
+  font-size: 20px;
   color: var(--gold-light);
+  flex-shrink: 0;
   transition: color 0.2s;
 }
 
@@ -142,11 +171,12 @@
 }
 
 .social-username {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text);
   font-weight: 500;
-  text-align: center;
-  word-break: break-word;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: color 0.2s;
 }
 
@@ -169,38 +199,29 @@
 /* ── Responsive ───────────────────────────────────────────── */
 @media (max-width: 768px) {
   .footer-inner {
-    flex-direction: column;
-    gap: 36px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 28px;
     padding-top: 40px;
     padding-bottom: 32px;
   }
 
   .footer-brand {
-    max-width: 100%;
+    grid-column: 1 / -1;
   }
 
   .footer-nav {
-    width: 100%;
-    justify-content: flex-start;
-    gap: 40px;
+    grid-column: 1 / -1;
   }
 
   .footer-social {
-    width: 100%;
-  }
-
-  .footer-social-list {
-    grid-template-columns: repeat(2, 1fr);
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 400px) {
   .footer-nav {
-    flex-direction: column;
-    gap: 28px;
-  }
-
-  .footer-social-list {
     grid-template-columns: 1fr;
+    row-gap: 24px;
   }
 }

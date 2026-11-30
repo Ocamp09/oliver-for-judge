@@ -173,7 +173,7 @@ ${form.message ? `Message:\n${form.message}` : "No additional message"}
         <div className="volunteer-header">
           <p className="section-eyebrow">Volunteer</p>
           <h2 className="volunteer-heading" id="volunteer-heading">
-            Support the Campaign
+            Join Our Team
           </h2>
           <p className="volunteer-subhead">
             Join our growing team of supporters. Fill out the form below and

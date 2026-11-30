@@ -1,7 +1,8 @@
 /* ============================================================
    Design tokens — dark-mode first
    ============================================================ */
-:root {
+:root,
+[data-theme="dark"] {
   /* Neutrals */
   --bg:           #0d0f14;
   --bg-surface:   #13161e;
@@ -13,36 +14,64 @@
   --text-heading: #f1f5f9;
   --text-muted:   #6b7280;
 
-  /* Brand */
-  --gold:         #c9a84c;
-  --gold-light:   #e5c97e;
-  --gold-bg:      rgba(201, 168, 76, 0.12);
-  --gold-border:  rgba(201, 168, 76, 0.35);
+  /* Brand — campaign red */
+  --gold:         #c0392b;
+  --gold-light:   #e05545;
+  --gold-bg:      rgba(192, 57, 43, 0.12);
+  --gold-border:  rgba(192, 57, 43, 0.35);
 
   /* Shadows */
   --shadow-sm:    0 1px 3px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4);
   --shadow-md:    0 4px 12px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.4);
 
   /* Spacing */
-  --max-width:    1120px;
-  --header-h:     64px;
+  --max-width:    1200px;
+  --header-h:     56px;
 
   /* Typography */
   --sans:         'Segoe UI', system-ui, Roboto, sans-serif;
   --serif:        Georgia, 'Times New Roman', serif;
 
+  color-scheme: dark;
+}
+
+/* ============================================================
+   Light mode tokens
+   ============================================================ */
+[data-theme="light"] {
+  --bg:           #f8f9fb;
+  --bg-surface:   #ffffff;
+  --bg-elevated:  #f0f1f4;
+  --border:       #d1d5db;
+
+  --text:         #374151;
+  --text-heading: #111827;
+  --text-muted:   #9ca3af;
+
+  /* Brand — campaign red (same hue, light bg) */
+  --gold:         #c0392b;
+  --gold-light:   #a93226;
+  --gold-bg:      rgba(192, 57, 43, 0.08);
+  --gold-border:  rgba(192, 57, 43, 0.3);
+
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:    0 4px 12px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+html {
   font: 17px/1.65 var(--sans);
   color: var(--text);
   background: var(--bg);
-  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-/* ============================================================
-   Reset / base
-   ============================================================ */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -50,6 +79,8 @@
 body {
   margin: 0;
   background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s, color 0.25s;
 }
 
 #root {

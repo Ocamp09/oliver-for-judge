@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Circular background -->
+  <circle cx="8" cy="8" r="8" fill="#1a2d5a"/>
+  <!-- Simplified scales of justice for favicon -->
+  <g transform="translate(8, 5.5)">
+    <!-- Pivot -->
+    <circle cx="0" cy="0" r="0.4" fill="white"/>
+    <!-- Balance beam -->
+    <line x1="-2.5" y1="0" x2="2.5" y2="0" stroke="white" stroke-width="0.3"/>
+    <!-- Left pan -->
+    <circle cx="-2" cy="1.2" r="0.6" fill="none" stroke="white" stroke-width="0.25"/>
+    <!-- Right pan -->
+    <circle cx="2" cy="1.2" r="0.6" fill="none" stroke="white" stroke-width="0.25"/>
+  </g>
+  <!-- Red bar at bottom -->
+  <rect x="0" y="14" width="16" height="2" fill="#c0392b"/>
+</svg>

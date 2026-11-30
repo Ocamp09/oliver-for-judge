@@ -2,13 +2,21 @@
    Header
    ============================================================ */
 .site-header {
+  --header-background: #00315f;
+  --header-foreground: #fff;
+  --header-border: rgba(255, 255, 255, 0.24);
+  --header-hover: rgba(255, 255, 255, 0.1);
+
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(13, 15, 20, 0.92);
+  background: var(--header-background);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--header-border);
+  transition:
+    background 0.25s,
+    border-color 0.25s;
 }
 
 .header-inner {
@@ -23,19 +31,46 @@
 .brand {
   display: flex;
   align-items: center;
+  gap: 10px;
   text-decoration: none;
   flex-shrink: 0;
-}
-
-.brand-logo {
-  height: 48px;
-  width: auto;
-  object-fit: contain;
+  opacity: 1;
   transition: opacity 0.2s;
 }
 
-.brand:hover .brand-logo {
+.brand:hover {
   opacity: 0.85;
+}
+
+.header-logo {
+  width: 40px;
+  height: 40px;
+  display: block;
+  object-fit: contain;
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  color: var(--header-foreground);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+}
+
+.brand-divider {
+  width: 2px;
+  height: 32px;
+  background: var(--gold);
+}
+
+.brand-office {
+  color: var(--header-foreground);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
 }
 
 /* ── Desktop nav ──────────────────────────────────────────── */
@@ -50,43 +85,63 @@
   border-radius: 6px;
   font-size: 15px;
   font-weight: 500;
-  color: var(--text);
+  color: var(--header-foreground);
   text-decoration: none;
-  transition: color 0.2s, background 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
 }
 
-.nav-link:hover {
-  color: var(--text-heading);
-  background: var(--bg-elevated);
+.nav-link:hover,
+.nav-link.active {
+  color: var(--header-foreground);
+  background: var(--header-hover);
 }
 
-/* Donate CTA in nav — hide since it duplicates the last tab;
-   show it only as a styled button */
-.nav-cta {
+/* ── Theme toggle button ──────────────────────────────────── */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--header-border);
+  background: var(--header-hover);
+  color: var(--header-foreground);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.15s;
+  flex-shrink: 0;
   margin-left: 8px;
-  padding: 7px 18px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--bg);
-  background: var(--gold);
-  text-decoration: none;
-  transition: background 0.2s, transform 0.15s;
 }
 
-.nav-cta:hover {
-  background: var(--gold-light);
-  color: var(--bg);
-  transform: translateY(-1px);
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--header-foreground);
+  color: var(--header-foreground);
+  transform: scale(1.1);
 }
 
-/* Hide donate CTA from desktop nav — it's already a tab */
-/* Uncomment if you want the button */
-/* .desktop-nav .nav-cta { display: none; } */
+.theme-toggle svg {
+  transition:
+    transform 0.3s ease,
+    opacity 0.2s;
+}
+
+/* ── Mobile controls group ────────────────────────────────── */
+.header-mobile-controls {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
 
 /* ── Hamburger ────────────────────────────────────────────── */
 .hamburger {
-  display: none;
+  display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -94,29 +149,34 @@
   width: 40px;
   height: 40px;
   padding: 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--header-border);
   border-radius: 8px;
   background: transparent;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
 
 .hamburger span {
   display: block;
   width: 20px;
   height: 2px;
-  background: var(--text);
+  background: var(--header-foreground);
   border-radius: 2px;
-  transition: transform 0.25s, opacity 0.25s, background 0.2s;
+  transition:
+    transform 0.25s,
+    opacity 0.25s,
+    background 0.2s;
   transform-origin: center;
 }
 
 .hamburger:hover {
-  background: var(--bg-elevated);
-  border-color: var(--gold-border);
+  background: var(--header-hover);
+  border-color: var(--header-foreground);
 }
 
 .hamburger:hover span {
-  background: var(--text-heading);
+  background: var(--header-foreground);
 }
 
 /* Animate to ✕ */
@@ -136,8 +196,8 @@
   display: none;
   flex-direction: column;
   padding: 12px 16px 20px;
-  border-top: 1px solid var(--border);
-  background: var(--bg-surface);
+  border-top: 1px solid var(--header-border);
+  background: var(--header-background);
   gap: 4px;
 }
 
@@ -146,32 +206,25 @@
   border-radius: 8px;
   font-size: 17px;
   font-weight: 500;
-  color: var(--text);
+  color: var(--header-foreground);
   text-decoration: none;
-  transition: color 0.2s, background 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
 }
 
 .mobile-link:hover {
-  color: var(--text-heading);
-  background: var(--bg-elevated);
+  color: var(--header-foreground);
+  background: var(--header-hover);
 }
 
-.mobile-cta {
-  margin-top: 8px;
-  padding: 13px 16px;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--bg);
-  background: var(--gold);
-  text-decoration: none;
-  text-align: center;
-  transition: background 0.2s;
-}
-
-.mobile-cta:hover {
-  background: var(--gold-light);
-  color: var(--bg);
+.brand:focus-visible,
+.nav-link:focus-visible,
+.theme-toggle:focus-visible,
+.hamburger:focus-visible,
+.mobile-link:focus-visible {
+  outline: 2px solid var(--header-foreground);
+  outline-offset: 3px;
 }
 
 /* ── Responsive breakpoints ───────────────────────────────── */
@@ -180,21 +233,35 @@
     display: none;
   }
 
-  .hamburger {
+  .header-mobile-controls {
     display: flex;
   }
 
   .mobile-menu.is-open {
     display: flex;
   }
-
-  .brand-logo {
-    height: 40px;
-  }
 }
 
 @media (max-width: 480px) {
-  .brand-logo {
-    height: 36px;
+  .brand {
+    gap: 7px;
+  }
+
+  .header-logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-name {
+    font-size: 11px;
+  }
+
+  .brand-divider {
+    height: 26px;
+  }
+
+  .brand-office {
+    font-size: 10px;
+    letter-spacing: 0.08em;
   }
 }

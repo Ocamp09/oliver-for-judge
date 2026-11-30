@@ -1,0 +1,226 @@
+/* ============================================================
+   About the Candidate — Full Page
+   ============================================================ */
+.about-page {
+  background: var(--bg);
+  padding-block: 56px 72px;
+}
+
+.about-page-inner {
+  max-width: 1120px;
+}
+
+/* ── Page header ──────────────────────────────────────────── */
+.about-page-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.about-page-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.about-page-title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 16px;
+}
+
+.about-page-title .accent {
+  color: var(--gold);
+}
+
+.about-page-divider {
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  border-radius: 4px;
+  margin-inline: auto;
+}
+
+/* ── Two-column layout ────────────────────────────────────── */
+.about-page-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 60px;
+  align-items: start;
+  margin-bottom: 60px;
+}
+
+/* ── Headshot ─────────────────────────────────────────────── */
+.about-page-photo-wrap {
+  position: sticky;
+  top: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.about-page-photo-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid var(--gold-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  width: 100%;
+}
+
+.about-page-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+}
+
+.photo-caption {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 10px 12px 0;
+  line-height: 1.5;
+}
+
+/* ── Tabs ─────────────────────────────────────────────────── */
+.about-page-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 32px;
+  border-bottom: 2px solid var(--border);
+  overflow-x: auto;
+}
+
+.about-page-tab {
+  padding: 10px 18px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.about-page-tab:hover {
+  color: var(--gold);
+}
+
+.about-page-tab.is-active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* ── Tab panel ────────────────────────────────────────────── */
+.about-page-panel {
+  display: none;
+}
+
+.about-page-panel.is-active {
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.about-page-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-page-para {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+/* ── CTA row ──────────────────────────────────────────────── */
+.about-page-cta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--gold-light);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--gold-border);
+  color: var(--gold-light);
+  background: transparent;
+}
+.btn-outline:hover {
+  background: var(--gold-bg);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .about-page-layout {
+    grid-template-columns: 1fr 300px;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-page {
+    padding-block: 36px 56px;
+  }
+
+  .about-page-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about-page-photo-wrap {
+    position: static;
+    max-width: 380px;
+    margin-inline: auto;
+  }
+
+  .about-page-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .about-page-cta .btn {
+    justify-content: center;
+  }
+}

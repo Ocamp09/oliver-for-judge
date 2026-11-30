@@ -16,12 +16,12 @@ export default function Hero() {
 
         {/* Tagline */}
         <div className="hero-content">
-          <p className="hero-eyebrow">Candidate for Judge</p>
+          <p className="hero-eyebrow">Candidate for Judge · Elyria Municipal Court</p>
           <h1 className="hero-heading">
-            A Career Built on <span className="hero-name">Justice</span>
+            <span className="hero-name">Experience, Accountability, Community</span>
           </h1>
           <p className="hero-tagline">
-            Integrity. Experience. Justice for All.
+            Brandon G. Oliver for Judge — Elyria Municipal Court 2027
           </p>
         </div>
       </div>

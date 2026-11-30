@@ -1,0 +1,235 @@
+/* ============================================================
+   Home / Press Release Page
+   ============================================================ */
+.home-page {
+  background: var(--bg);
+  min-height: 60vh;
+  padding-block: 56px 72px;
+}
+
+.home-inner {
+  /* Use the full container width — let .container handle the outer limit */
+}
+
+/* ── Hero logo ────────────────────────────────────────────── */
+.home-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+
+.home-logo {
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ── Eyebrow / label ──────────────────────────────────────── */
+.home-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+/* ── Headline ─────────────────────────────────────────────── */
+.home-headline {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.home-headline-sub {
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 400;
+  color: var(--text);
+  font-style: italic;
+  margin-bottom: 36px;
+}
+
+/* ── Divider ──────────────────────────────────────────────── */
+.home-divider {
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  border-radius: 4px;
+  margin-bottom: 36px;
+}
+
+/* ── Two-column layout ────────────────────────────────────── */
+.home-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 56px;
+  align-items: start;
+  margin-bottom: 48px;
+}
+
+/* ── Headshot ─────────────────────────────────────────────── */
+.home-photo-wrap {
+  position: sticky;
+  top: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-photo-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid var(--gold-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  width: 100%;
+}
+
+.home-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+}
+
+.home-photo-caption {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding-top: 10px;
+  line-height: 1.5;
+}
+
+/* ── Press release body ───────────────────────────────────── */
+.home-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.home-paragraph {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.home-quote {
+  border-left: 3px solid var(--gold);
+  padding: 16px 24px;
+  margin-block: 8px;
+  background: var(--bg-elevated);
+  border-radius: 0 8px 8px 0;
+}
+
+.home-quote p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text-heading);
+  font-style: italic;
+}
+
+/* ── Jurisdiction box ─────────────────────────────────────── */
+.home-jurisdiction {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-top: 8px;
+}
+
+.home-jurisdiction h3 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.home-jurisdiction p {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* ── CTA row ──────────────────────────────────────────────── */
+.home-cta-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--gold-light);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--gold-bg);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--gold-border);
+  color: var(--gold-light);
+  background: transparent;
+}
+.btn-outline:hover {
+  background: var(--gold-bg);
+  border-color: var(--gold);
+  color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .home-layout {
+    grid-template-columns: 1fr 280px;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-page {
+    padding-block: 36px 56px;
+  }
+
+  .home-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .home-photo-wrap {
+    position: static;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+  .home-cta-row {
+    flex-direction: column;
+  }
+
+  .home-cta-row .btn {
+    justify-content: center;
+  }
+}

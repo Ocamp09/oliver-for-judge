@@ -128,12 +128,6 @@ see the role of Judge as an extension of my commitment to making this community 
 place we are all proud to be a part of, and I aspire to be of maximum service.`,
 ];
 
-// const HIGHLIGHTS = [
-//   { stat: "15+", label: "Years in Practice" },
-//   { stat: "500+", label: "Cases Handled" },
-//   { stat: "1.5", label: "Grandkids" },
-// ];
-
 const SECTION_TABS = [
   { id: "experience", label: "Experience", content: BIO_EXPERIENCE_PARAGRAPHS },
   {
@@ -146,9 +140,6 @@ const SECTION_TABS = [
 
 export default function About() {
   const [activeTab, setActiveTab] = useState("experience");
-
-  const activeContent =
-    SECTION_TABS.find((tab) => tab.id === activeTab)?.content || [];
 
   return (
     <section
