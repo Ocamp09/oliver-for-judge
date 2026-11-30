@@ -163,9 +163,26 @@ https://[your-username].github.io/oliver-for-judge/
 - Or use hash routing instead of browser routing
 
 ### Custom Domain
-1. Add a `CNAME` file to `/public` with your domain
-2. Configure DNS with your domain provider
-3. Enable "Enforce HTTPS" in GitHub Pages settings
+This repository deploys through `.github/workflows/deploy.yml` using GitHub Actions. For this publishing method, GitHub ignores `CNAME` files in the build artifact; configure the domain in GitHub Pages settings instead.
+
+1. In your GitHub account settings, verify `brandonoliverforjudge.com` under **Pages > Add a domain**. Add the TXT record GitHub provides to Cloudflare and keep it there.
+2. In this repository, open **Settings > Pages**, confirm the source is **GitHub Actions**, and set the custom domain to `brandonoliverforjudge.com`.
+3. In Cloudflare, open the domain's **DNS > Records** and add these records. Set them to **DNS only** (gray cloud) while GitHub verifies the domain and provisions HTTPS:
+
+   | Type | Name | Content |
+   | --- | --- | --- |
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | CNAME | `www` | `ocamp09.github.io` |
+
+   Optionally, add GitHub's four IPv6 `AAAA` records for `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, and `2606:50c0:8003::153`.
+
+4. Remove conflicting records for `@` or `www` only. Keep existing mail-related MX/TXT records, including SPF and DKIM records.
+5. Wait for DNS to propagate, then enable **Enforce HTTPS** under **Settings > Pages** once GitHub makes it available.
+
+GitHub Pages redirects between the apex domain and `www` when both are configured. The site build uses `/` as its base path so assets and routes resolve at the custom domain root. DNS changes can take up to 24 hours to propagate.
 
 ---
 

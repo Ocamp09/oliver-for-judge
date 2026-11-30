@@ -109,7 +109,7 @@ export default function App() {
   }
 
   return (
-    <Router basename="/oliver-for-judge">
+    <Router>
       <ScrollManager />
       <div className="app-layout">
         <Header theme={theme} toggleTheme={toggleTheme} />
