@@ -1,16 +1,24 @@
 import { Link } from 'react-router-dom'
+import useSeo from '../../hooks/useSeo'
 import logo from '../../assets/logo.jpeg'
 import headshot from '../../assets/headshot.jpg'
 import './Home.css'
 
 export default function Home() {
+  useSeo({ path: '/' })
   return (
     <section className="home-page" id="home">
       <div className="home-inner container">
 
         {/* Logo */}
         <div className="home-logo-wrap">
-          <img src={logo} alt="Oliver for Judge" className="home-logo" />
+          <img
+            src={logo}
+            alt="Oliver for Judge campaign logo"
+            className="home-logo"
+            width="969"
+            height="620"
+          />
         </div>
 
         <p className="home-eyebrow">Press Release — 2027 Judicial Campaign</p>
@@ -74,8 +82,12 @@ export default function Home() {
             <div className="home-photo-frame">
               <img
                 src={headshot}
-                alt="Brandon Oliver, candidate for Judge"
+                alt="Brandon Oliver, candidate for Elyria Municipal Court Judge"
                 className="home-photo"
+                width="800"
+                height="1000"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <p className="home-photo-caption">Magistrate, Lorain County Juvenile Court</p>

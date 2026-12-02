@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import useSeo from '../../hooks/useSeo'
 import './Events.css'
 
 const WEB3FORMS_ACCESS_KEY = '11254d29-6802-4a15-85cb-14f108798fab'
@@ -10,6 +11,12 @@ const INITIAL = { name: '', phone: '', email: '' }
 const EVENTS = []
 
 export default function Events() {
+  useSeo({
+    title: 'Campaign Events & Appearances | Brandon Oliver for Judge',
+    description:
+      'Upcoming events, town halls, and appearances for Brandon G. Oliver’s 2027 campaign for Elyria Municipal Court Judge. Sign up to be notified first.',
+    path: '/events',
+  })
   const [form, setForm]           = useState(INITIAL)
   const [errors, setErrors]       = useState({})
   const [submitting, setSubmitting] = useState(false)

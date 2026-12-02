@@ -1,19 +1,18 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import {
   BrowserRouter as Router,
-  Navigate,
   Routes,
   Route,
   useLocation,
   useNavigationType,
 } from 'react-router-dom'
 import Header    from './components/Header/Header'
-import About     from './components/About/About'
 import Volunteer from './components/Volunteer/Volunteer'
 import Donate    from './components/Donate/Donate'
 import Footer    from './components/Footer/Footer'
 import Privacy   from './pages/Privacy/Privacy'
 import Home      from './pages/Home/Home'
+import AboutPage from './pages/AboutPage/AboutPage'
 import Events    from './pages/Events/Events'
 import './App.css'
 
@@ -82,12 +81,11 @@ function ScrollManager() {
   return null
 }
 
-/* The main home route shows: press release → about → volunteer → donate */
+/* The main home route shows: press release → volunteer → donate */
 function MainPage() {
   return (
     <main>
       <Home />
-      <About />
       <Volunteer />
       <Donate />
     </main>
@@ -123,7 +121,7 @@ export default function App() {
         >
           <Routes>
             <Route path="/"        element={<MainPage />} />
-            <Route path="/about"   element={<Navigate to="/#about" replace />} />
+            <Route path="/about"   element={<AboutPage />} />
             <Route path="/events"  element={<Events />} />
             <Route path="/privacy" element={<Privacy />} />
           </Routes>

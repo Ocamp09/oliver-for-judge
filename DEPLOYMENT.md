@@ -183,6 +183,26 @@ This repository deploys through `.github/workflows/deploy.yml` using GitHub Acti
 
 GitHub Pages redirects between the apex domain and `www` when both are configured. The site build uses `/` as its base path so assets and routes resolve at the custom domain root. DNS changes can take up to 24 hours to propagate.
 
+## Search Engine Indexing
+
+The site publishes `robots.txt` and `sitemap.xml` from the `public/` directory. After deploying:
+
+1. Verify the domain property for `brandonoliverforjudge.com` in Google Search Console using the DNS TXT record Google provides.
+2. Submit `https://brandonoliverforjudge.com/sitemap.xml` in Search Console.
+3. Use URL Inspection to request indexing of the homepage and check for crawl or canonicalization issues.
+
+The sitemap lists the homepage, `/events`, and `/privacy`. `/events` is worth indexing even while empty of events, because it carries the event-updates sign-up form. Add future pages (e.g., a standalone About page, endorsements, press) once they have substantive content and route-specific metadata (see `src/hooks/useSeo.js`).
+
+## Prerendering
+
+`npm run build` runs `scripts/prerender.mjs` (via the `postbuild` hook), which serves `dist/` locally and uses Puppeteer to render `/`, `/events`, and `/privacy` to static HTML. This is what lets search engines and link previews see the full content and per-route titles, descriptions, and canonicals, even though the site is a React SPA.
+
+Notes:
+
+- Puppeteer (and its Chromium download) is a devDependency; CI installs it automatically with `npm ci`. If the CI cache omits `~/.cache/puppeteer`, the first install just takes a bit longer.
+- When adding a new route, add it to `ROUTES` in `scripts/prerender.mjs` and to `public/sitemap.xml`.
+- `public/404.html` is still shipped for unknown deep links, but the prerendered routes now exist as real files, so `/events` and `/privacy` are served directly with full HTML.
+
 ---
 
 ## Quick Deploy Checklist

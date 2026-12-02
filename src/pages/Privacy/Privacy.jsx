@@ -1,7 +1,13 @@
-import React from 'react';
+import useSeo from '../../hooks/useSeo';
 import './Privacy.css';
 
 export default function Privacy() {
+  useSeo({
+    title: 'Privacy Policy | Brandon Oliver for Judge',
+    description:
+      'How the Oliver for Judge campaign collects, uses, and protects information submitted through volunteer and event-update forms.',
+    path: '/privacy',
+  })
   return (
     <div className="privacy-page">
       <div className="privacy-container">
