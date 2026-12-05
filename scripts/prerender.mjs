@@ -17,7 +17,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import puppeteer from 'puppeteer'
 
-const ROUTES = ['/', '/about', '/events', '/privacy']
+const ROUTES = ['/', '/events', '/privacy']
 const DIST = path.resolve('dist')
 const PORT = 4567
 

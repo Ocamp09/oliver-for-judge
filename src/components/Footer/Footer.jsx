@@ -5,7 +5,7 @@ import "./Footer.css";
 const FOOTER_LINKS = {
   Info: [
     { label: "Home", href: "/", type: "top" },
-    { label: "About", href: "/about", type: "route" },
+    { label: "About", href: "#about", type: "section" },
     { label: "Events", href: "/events", type: "route" },
     { label: "Privacy", href: "/privacy", type: "route" },
   ],

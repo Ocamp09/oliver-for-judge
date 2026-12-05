@@ -6,7 +6,7 @@ const HOME_LINK = { label: "Home", href: "/", type: "top" };
 
 const NAV_LINKS = [
   HOME_LINK,
-  { label: "About the Candidate", href: "/about", type: "route" },
+  { label: "About the Candidate", href: "#about", type: "section" },
   { label: "Upcoming Events", href: "/events", type: "route" },
   { label: "Volunteer", href: "#volunteer", type: "section" },
   { label: "Donate", href: "#donate", type: "section" },
