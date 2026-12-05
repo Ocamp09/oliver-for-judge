@@ -69,7 +69,16 @@ async function main() {
   const server = createServer(serveStatic)
   await new Promise(resolve => server.listen(PORT, resolve))
 
-  const browser = await puppeteer.launch({ headless: 'new' })
+  // GitHub Actions Ubuntu runners (and other CI containers) block
+  // Chrome's sandbox via AppArmor/unprivileged userns restrictions,
+  // so the browser must be launched with --no-sandbox there.
+  const isCi = process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true'
+  const browser = await puppeteer.launch({
+    headless: 'new',
+    ...(isCi
+      ? { args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'] }
+      : {}),
+  })
   const page = await browser.newPage()
   page.on('pageerror', err => {
     console.error(`Page error on ${page.url()}:`, err.message)
