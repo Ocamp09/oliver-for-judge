@@ -3,6 +3,7 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
+  Navigate,
   useLocation,
   useNavigationType,
 } from 'react-router-dom'
@@ -14,6 +15,7 @@ import Footer    from './components/Footer/Footer'
 import Privacy   from './pages/Privacy/Privacy'
 import Home      from './pages/Home/Home'
 import Events    from './pages/Events/Events'
+import { FEATURES } from './config/features'
 import './App.css'
 
 function scrollToPosition(scrollArea, top) {
@@ -122,8 +124,11 @@ export default function App() {
         >
           <Routes>
             <Route path="/"        element={<MainPage />} />
-            <Route path="/events"  element={<Events />} />
+            {FEATURES.events && (
+              <Route path="/events" element={<Events />} />
+            )}
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
 
           <Footer />

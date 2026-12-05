@@ -17,13 +17,20 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import puppeteer from 'puppeteer'
 
-const ROUTES = ['/', '/events', '/privacy']
+/**
+ * Feature flag must mirror src/config/features.js.
+ * Events page is hidden in production unless the build is run with
+ * VITE_FEATURE_EVENTS=true in the environment (process env wins over
+ * the .env files in Vite, so both the bundle and this script agree).
+ */
+const EVENTS_ENABLED = process.env.VITE_FEATURE_EVENTS === 'true'
+
+const ROUTES = ['/', ...(EVENTS_ENABLED ? ['/events'] : []), '/privacy']
 const DIST = path.resolve('dist')
 const PORT = 4567
 
 const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript',
+  '.html': 'text/html; charset=utf-8',  '.js': 'text/javascript',
   '.css': 'text/css',
   '.json': 'application/json',
   '.svg': 'image/svg+xml',
@@ -97,6 +104,40 @@ async function main() {
 
   await browser.close()
   server.close()
+
+  await writeSitemap()
+}
+
+/**
+ * Regenerates dist/sitemap.xml from the active route list so the
+ * events page drops out of the sitemap when the feature flag is off.
+ */
+async function writeSitemap() {
+  const entries = [
+    { route: '/',  changefreq: 'monthly', priority: '1.0' },
+    ...(EVENTS_ENABLED
+      ? [{ route: '/events',  changefreq: 'weekly',  priority: '0.8' }]
+      : []),
+    { route: '/privacy', changefreq: 'yearly', priority: '0.3' },
+  ]
+
+  const xml =
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    entries
+      .map(
+        ({ route, changefreq, priority }) =>
+          `  <url>\n` +
+          `    <loc>https://brandonoliverforjudge.com${route === '/' ? '/' : route}</loc>\n` +
+          `    <changefreq>${changefreq}</changefreq>\n` +
+          `    <priority>${priority}</priority>\n` +
+          `  </url>`
+      )
+      .join('\n') +
+    '\n</urlset>\n'
+
+  await writeFile(path.join(DIST, 'sitemap.xml'), xml)
+  console.log(`Sitemap written with ${entries.length} URL(s)`)
 }
 
 main().catch(err => {

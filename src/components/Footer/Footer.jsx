@@ -1,12 +1,15 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { FaFacebook, FaInstagram, FaXTwitter } from "react-icons/fa6";
+import { FEATURES } from "../../config/features";
 import "./Footer.css";
 
 const FOOTER_LINKS = {
   Info: [
     { label: "Home", href: "/", type: "top" },
     { label: "About", href: "#about", type: "section" },
-    { label: "Events", href: "/events", type: "route" },
+    ...(FEATURES.events
+      ? [{ label: "Events", href: "/events", type: "route" }]
+      : []),
     { label: "Privacy", href: "/privacy", type: "route" },
   ],
   Support: [

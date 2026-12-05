@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import useSeo from '../../hooks/useSeo'
+import { FEATURES } from '../../config/features'
 import logo from '../../assets/logo.jpeg'
 import headshot from '../../assets/headshot.jpg'
 import './Home.css'
@@ -30,13 +31,13 @@ export default function Home() {
         <div className="home-layout">
           <div className="home-body">
             <p className="home-paragraph">
-              He and his wife Whitney live in Elyria, where they raised 5 children in their blended
+              Oliver and his wife, Whitney, live in Elyria, where they raised five children in their blended
               family. Oliver is a 1996 graduate of Elyria High School, and started college at LCCC before
               transferring to Ohio State for a B.A. in English and studying law at Cleveland State. He opened
-              Oliver Legal Services upon graduation, where he represented clients in criminal defense family
+              Oliver Legal Services upon graduation, where he represented clients in criminal defense, family
               law, and probate matters. In 2018 he took a position as a prosecutor for the Elyria Law
               Director’s Office. Since 2023 he has served as a Magistrate in the Lorain County Domestic
-              Relations/Juvenile Court under appointment of the Honorable Sherry L. Glass.
+              Relations/Juvenile Court by appointment of the Honorable Sherry L. Glass.
             </p>
 
             <p className="home-paragraph">
@@ -49,7 +50,7 @@ export default function Home() {
             <p className="home-paragraph">
               Brandon Oliver is a founding team member of the Elyria Municipal Recovery Court. He is
               active in the Lorain County Bar Association and was elected by his legal peers as President for
-              the 2025-2026 term. Oliver is a volunteer in CMBA 3Rs program teaching Constitutional Law to
+              the 2025-2026 term. Oliver is a volunteer in the CMBA 3Rs program teaching Constitutional Law to
               high schoolers, a mock trial coach and judge in Lorain County for more than a decade, and a
               repeat guest lecturer at Akron Law School. Oliver has served on the board of directors for Road
               to Hope and Save Our Children. He is an active member of Clean Up Elyria and Lorain County
@@ -95,7 +96,9 @@ export default function Home() {
         </div>
 
         <div className="home-cta-row">
-          <Link to="/events" className="btn btn-outline">Upcoming Events</Link>
+          {FEATURES.events && (
+            <Link to="/events" className="btn btn-outline">Upcoming Events</Link>
+          )}
           <a href="#donate" className="btn btn-primary">Support Brandon</a>
         </div>
 

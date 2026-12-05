@@ -30,8 +30,8 @@ export default function Privacy() {
             address, mailing address, phone number, mobile number, credit card information, employer, and 
             occupation. Users may, however, visit our Site without submitting such personal information. 
             We will collect personal identification information from Users only to the extent such information 
-            is voluntarily submitted to us. Users can always refuse to supply personally identification 
-            information, except that it may prevent them from engaging in certain Site related activities.
+            is voluntarily submitted to us. Users can always refuse to supply personal
+            identification information, except that it may prevent them from engaging in certain Site related activities.
           </p>
         </section>
 
@@ -80,7 +80,7 @@ export default function Privacy() {
 
           <h3>To send periodic emails or texts</h3>
           <p>
-            If User decides to opt-in to, or not opt-out from, our mailing list, they will receive emails 
+            If a User decides to opt-in to, or not opt-out from, our mailing list, they will receive emails 
             or texts that may include news, updates, requests for donations, campaign information, etc. 
             If at any time the User would like to unsubscribe from receiving future emails or texts, we 
             include unsubscribe instructions at the bottom of each email or the User may contact us via our Site.
@@ -106,7 +106,7 @@ export default function Privacy() {
             and data stored on our Site.
           </p>
           <p>
-            Sensitive and private data exchanged between the Site and its Users happens over a SSL secured 
+            Sensitive and private data exchanged between the Site and its Users happens over an SSL-secured
             communication channel and is encrypted and protected with digital signatures.
           </p>
         </section>
@@ -130,7 +130,7 @@ export default function Privacy() {
             employed by websites linked to or from our Site. In addition, these sites or services, including 
             their content and links, may be inaccurate and constantly changing. These sites and services may 
             have their own privacy policies and customer service policies. Browsing and interacting with any 
-            other website, including websites which have a link to our Site, is subject to that website's own 
+            other website, including websites that have a link to our Site, is subject to that website's own 
             terms and policies.
           </p>
         </section>

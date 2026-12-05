@@ -28,13 +28,13 @@ Recovery Court—the first municipal recovery court in Lorain County.`,
 Relations and Juvenile Court with Judge Sherry Glass. My core responsibilities include
 Child Protective Services cases alleging abuse/neglect/dependency of children and the
 juvenile custody docket. In addition, I am responsible for domestic violence civil
-protection orders, juvenile protections orders, custody, child support, and divorce
+protection orders, juvenile protection orders, custody, child support, and divorce
 matters. I handle these cases from their initial filing through their trial and decision. I
-carry an active docket of between 250-300 cases. I have experience hearing hundreds
-of trial and motion hearings. I have navigated courtroom conduct, objections, rules of
+carry an active docket of 250-300 cases. I have presided over hundreds of
+trials and motion hearings. I have navigated courtroom conduct, objections, rules of
 evidence, and admissibility. I understand the weight of making difficult decisions. I can
 proudly say that I have a proven track record of applying fact to law, without the
-influence of personal influence or opinion. I believe it is more important to be correct
+influence of personal bias or opinion. I believe it is more important to be correct
 than to be right.`,
 ];
 
@@ -69,7 +69,7 @@ defendant must be answerable to the victim and community they have wronged. I
 believe community service should be used frequently for misdemeanor offenses,
 requiring those who are takers to give something of value back to their community.
 There is a time and place for jail. I believe incarceration can be a very useful deterrent
-for criminal recidivism.. It should be used, but it is not a one-size-fits-all solution.`,
+for criminal recidivism. It should be used, but it is not a one-size-fits-all solution.`,
 
   `Specialized dockets, like the Elyria Municipal Recovery Court, allow the participants to
 take the actions to make changes. If there is an outside issue contributing to criminal
@@ -84,21 +84,21 @@ consequences. I believe in a court where both outcomes are examples of justice.`
 
 const BIO_COMMUNITY_PARAGRAPHS = [
   `The Court is a reflection of the community, especially a municipal court. Traffic citations,
-housing code violations, operating vehicle impaired (OVI), and domestic violence are
+housing code violations, operating a vehicle impaired (OVI), and domestic violence are
 matters that affect the people in our families and neighborhoods. I think it is important to
 have a court system that understands these impacts on daily life. One of the ways I
 have qualified myself to be that person is consistent, ongoing involvement in many
 areas of our community.`,
 
   `I understand hard work and sacrifice. A paper route was my first job, followed closely
-by weekends helping my mother clean doctor’s offices. When I started at LCCC in fall of
+by weekends helping my mother clean doctor’s offices. When I started at LCCC in the fall of
 1996, my mother was also experiencing her first day as a college student. I spent a
-decade as a landscaper. When I went to law school at 31years old, nobody in my family
+decade as a landscaper. When I went to law school at 31 years old, nobody in my family
 had been to graduate school. I learned early that all honest work is honorable.`,
 
-  `I was a teacher for 2 years for Veteran’s Upward Bound at Tri-C. This instilled in me a
+  `I was a teacher for 2 years for Veterans Upward Bound at Tri-C. This instilled in me a
 love of teaching that I’ve carried into my legal career. I am an ongoing volunteer for the
-3R program through CMBA, through which I teach constitutional law to high school
+3Rs program through the CMBA, through which I teach constitutional law to high school
 students. I have been a judge and mentor for students in Lorain County Mock Trial for
 over a decade. I have presented ongoing education for lawyers in Lorain and Cuyahoga
 County, and I am a repeat guest lecturer at Akron Law School.`,
@@ -108,7 +108,7 @@ down as a parent. I served as a board member for Road to Hope Recovery Housing
 from 2013 to 2018. In addition to pro bono work, as a practitioner, I was among the top
 attorneys taking cases through the Lorain County Modest Means program, offering
 services at substantially reduced rates for individuals with economic hardship. I also
-participated with free legal advice clinics in Lorain County put on through Legal Aide.`,
+participated with free legal advice clinics in Lorain County put on through Legal Aid.`,
 
   `In a non-legal capacity, I proudly served 2+ years on the board of directors for Save Our
 Children, an afterschool program in Elyria. I am an active member of the American
@@ -122,7 +122,7 @@ Bank, Good Knights, and Operation Giveback.`,
 the Kerstetter 5k or the Rev 22 run to end veteran suicide. My wife and I have also been
 proud sponsors and supporters of community groups such as Elyria Mini
 Pioneers, Black Legacy Project-Juneteenth Celebration, Gathering Hope House,
-Keystone Recovery Housing, Elyria Community Partners and Garford Arts Festival.
+Keystone Recovery Housing, Elyria Community Partners, and Garford Arts Festival.
 I see the role of Judge as an extension of my commitment to making this community a
 place we are all proud to be a part of, and I aspire to be of maximum service.`,
 ];

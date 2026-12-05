@@ -26,9 +26,9 @@ export default function Donate() {
           {/* ── Online ── */}
           <div className="donate-card">
             <div className="donate-card-label">Online</div>
-            <h3 className="donate-card-title">Contribute via Act Blue</h3>
+            <h3 className="donate-card-title">Contribute via ActBlue</h3>
             <p className="donate-card-desc">
-              Secure online donations processed through Act Blue, our trusted
+              Secure online donations processed through ActBlue, our trusted
               fundraising platform.
             </p>
             <div className="donate-online-row">
@@ -43,7 +43,7 @@ export default function Donate() {
               <div className="donate-qr-wrap">
                 <img
                   src={donateQr}
-                  alt="QR code — scan to donate via Act Blue"
+                  alt="QR code — scan to donate via ActBlue"
                   className="donate-qr-img"
                 />
                 <span className="donate-qr-caption">Scan to donate</span>
@@ -91,8 +91,8 @@ export default function Donate() {
               donations are publicly reported.
             </p>
             <p className="limits-footnote">
-              * &ldquo;Organization&rdquo; includes Partnership, LLCs,
-              Associations, Professional Association, and Law Firms.{" "}
+              * &ldquo;Organization&rdquo; includes Partnerships, LLCs,
+              Associations, Professional Associations, and Law Firms.{" "}
               <span className="limits-cite">O.A.C. 111:2-4-20(F)(2)</span>
             </p>
           </div>
