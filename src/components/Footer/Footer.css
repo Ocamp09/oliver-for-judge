@@ -72,13 +72,13 @@
 }
 
 .footer-brand-court {
-  font-size: 8px;
-  font-weight: 600;
+  font-size: 10px;
+  font-weight: 700;
   color: var(--gold);
   letter-spacing: 0.07em;
   text-transform: uppercase;
   white-space: nowrap;
-  opacity: 0.85;
+  opacity: 0.95;
 }
 
 .footer-brand-divider {
