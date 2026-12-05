@@ -73,6 +73,22 @@
   white-space: nowrap;
 }
 
+.brand-office-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.brand-court {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 /* ── Desktop nav ──────────────────────────────────────────── */
 .desktop-nav {
   display: flex;

@@ -137,7 +137,10 @@ export default function Header({ theme, toggleTheme }) {
             <span>OLIVER</span>
           </span>
           <span className="brand-divider" aria-hidden="true" />
-          <span className="brand-office">FOR JUDGE</span>
+          <span className="brand-office-wrap">
+            <span className="brand-office">FOR JUDGE</span>
+            <span className="brand-court">Elyria Municipal Court</span>
+          </span>
         </Link>
 
         {/* Desktop nav */}

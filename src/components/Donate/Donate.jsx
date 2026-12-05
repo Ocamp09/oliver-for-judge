@@ -83,12 +83,17 @@ export default function Donate() {
               <div className="limits-divider" />
               <div className="limit-block">
                 <span className="limit-amount">$5,000</span>
-                <span className="limit-label">Organization</span>
+                <span className="limit-label">Organization*</span>
               </div>
             </div>
             <p className="limits-note">
               Contributions are limited by Ohio campaign finance law. All
               donations are publicly reported.
+            </p>
+            <p className="limits-footnote">
+              * &ldquo;Organization&rdquo; includes Partnership, LLCs,
+              Associations, Professional Association, and Law Firms.{" "}
+              <span className="limits-cite">O.A.C. 111:2-4-20(F)(2)</span>
             </p>
           </div>
         </div>

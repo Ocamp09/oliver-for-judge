@@ -204,6 +204,20 @@
   margin-top: 4px;
 }
 
+.limits-footnote {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+.limits-cite {
+  font-style: italic;
+  white-space: nowrap;
+}
+
 /* ── Disclaimer ───────────────────────────────────────────── */
 .donate-disclaimer {
   text-align: center;

@@ -33,13 +33,13 @@
 .about-heading {
   font-size: clamp(32px, 4.5vw, 48px);
   font-weight: 700;
-  color: var(--text-heading);
+  color: #00315f;
   margin-bottom: 40px;
   line-height: 1.2;
 }
 
 .accent {
-  color: var(--gold);
+  color: #00315f;
 }
 
 /* ── Divider ──────────────────────────────────────────────── */

@@ -89,7 +89,10 @@ export default function Footer() {
               <span>OLIVER</span>
             </span>
             <span className="footer-brand-divider" aria-hidden="true" />
-            <span className="footer-brand-sub">FOR JUDGE</span>
+            <span className="footer-brand-office-wrap">
+              <span className="footer-brand-sub">FOR JUDGE</span>
+              <span className="footer-brand-court">Elyria Municipal Court</span>
+            </span>
           </div>
           <p className="footer-tagline">
             Experience, Accountability, Community
