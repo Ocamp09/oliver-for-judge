@@ -13,6 +13,7 @@ const NAV_LINKS = [
     : []),
   { label: "Volunteer", href: "#volunteer", type: "section" },
   { label: "Donate", href: "#donate", type: "section" },
+  { label: "Contact Us", href: "#contact", type: "section" },
 ];
 
 export default function Header({ theme, toggleTheme }) {
@@ -34,6 +35,16 @@ export default function Header({ theme, toggleTheme }) {
         document
           .getElementById("app-scroll-area")
           ?.scrollTo({ top: 0, behavior: "auto" });
+      }
+      return;
+    }
+
+    if (link.type === "section") {
+      const target = document.getElementById(link.href.slice(1));
+      if (target) {
+        target.scrollIntoView();
+      } else {
+        navigate({ pathname: "/", hash: link.href });
       }
       return;
     }

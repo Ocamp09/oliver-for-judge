@@ -11,12 +11,17 @@ const FOOTER_LINKS = {
       ? [{ label: "Events", href: "/events", type: "route" }]
       : []),
     { label: "Privacy", href: "/privacy", type: "route" },
+    { label: "Contact Us", href: "#contact", type: "section" },
   ],
   Support: [
     { label: "Donate", href: "#donate", type: "section" },
     { label: "Join Team", href: "#volunteer", type: "section" },
   ],
 };
+
+const CONTACT_EMAIL = "elect@brandonoliverforjudge.com";
+const CONTACT_PHONE_HREF = "tel:+14405061995";
+const CONTACT_PHONE_LABEL = "(440) 506-1995";
 
 const SOCIAL_LINKS = [
   {
@@ -69,10 +74,14 @@ export default function Footer() {
       return;
     }
 
-    if (location.pathname === "/" && location.hash === link.href) {
-      document.getElementById(link.href.slice(1))?.scrollIntoView();
-    } else {
-      navigate({ pathname: "/", hash: link.href });
+    if (link.type === "section") {
+      const target = document.getElementById(link.href.slice(1));
+      if (target) {
+        target.scrollIntoView();
+      } else {
+        navigate({ pathname: "/", hash: link.href });
+      }
+      return;
     }
   };
 
@@ -134,6 +143,27 @@ export default function Footer() {
             </div>
           ))}
         </nav>
+
+        {/* Contact */}
+        <div className="footer-contact" id="contact">
+          <h3 className="footer-col-heading">Contact Us</h3>
+          <ul className="footer-contact-list">
+            <li>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="footer-link footer-contact-link">
+                {/* Zero-width space after @ lets the browser wrap cleanly */}
+                elect@<wbr />brandonoliverforjudge.com
+              </a>
+            </li>
+            <li className="footer-contact-person">
+              Maggie Rivera, Campaign Manager
+            </li>
+            <li>
+              <a href={CONTACT_PHONE_HREF} className="footer-link footer-contact-link">
+                {CONTACT_PHONE_LABEL}
+              </a>
+            </li>
+          </ul>
+        </div>
 
         {/* Social */}
         <div className="footer-social">

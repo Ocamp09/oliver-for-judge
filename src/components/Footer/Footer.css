@@ -13,7 +13,8 @@
     minmax(0, 1.2fr)
     minmax(0, 0.7fr)
     minmax(0, 0.7fr)
-    minmax(0, 1.2fr);
+    minmax(0, 1.4fr)
+    minmax(0, 1fr);
   column-gap: clamp(20px, 3.2vw, 40px);
   row-gap: 24px;
   padding-top: 36px;
@@ -163,9 +164,39 @@
   color: var(--gold-light);
 }
 
+/* ── Contact column ───────────────────────────────────────── */
+.footer-contact {
+  grid-column: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.footer-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-contact-link {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  hyphens: none;
+}
+
+.footer-contact-person {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
 /* ── Social Media ─────────────────────────────────────────── */
 .footer-social {
-  grid-column: 4;
+  grid-column: 5;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -257,6 +288,10 @@
   }
 
   .footer-nav {
+    grid-column: 1 / -1;
+  }
+
+  .footer-contact {
     grid-column: 1 / -1;
   }
 

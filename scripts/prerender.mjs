@@ -19,11 +19,12 @@ import puppeteer from 'puppeteer'
 
 /**
  * Feature flag must mirror src/config/features.js.
- * Events page is hidden in production unless the build is run with
- * VITE_FEATURE_EVENTS=true in the environment (process env wins over
- * the .env files in Vite, so both the bundle and this script agree).
+ * The events page ships in production builds; it is only hidden when
+ * the build is explicitly run with VITE_FEATURE_EVENTS=false in the
+ * environment (process env wins over the .env files in Vite, so both
+ * the bundle and this script agree).
  */
-const EVENTS_ENABLED = process.env.VITE_FEATURE_EVENTS === 'true'
+const EVENTS_ENABLED = process.env.VITE_FEATURE_EVENTS !== 'false'
 
 const ROUTES = ['/', ...(EVENTS_ENABLED ? ['/events'] : []), '/privacy']
 const DIST = path.resolve('dist')

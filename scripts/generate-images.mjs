@@ -35,7 +35,7 @@ const OG_HTML = `<!doctype html>
   .text { text-align: left; }
   .name { font-size: 84px; font-weight: 800; letter-spacing: 2px; line-height: 1.05; }
   .office { font-size: 52px; font-weight: 300; letter-spacing: 8px; margin-top: 8px; }
-  .rule { width: 160px; height: 4px; background: #c9a227; margin: 30px 0; }
+  .rule { width: 160px; height: 4px; background: #cb3634; margin: 30px 0; }
   .sub { font-size: 28px; font-weight: 400; letter-spacing: 1px; opacity: 0.92; line-height: 1.4; white-space: nowrap; }
 </style>
 </head>

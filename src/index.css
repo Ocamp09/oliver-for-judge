@@ -14,15 +14,22 @@
   --text-heading: #f1f5f9;
   --text-muted:   #6b7280;
 
-  /* Brand — campaign red */
-  --gold:         #c0392b;
-  --gold-light:   #e05545;
-  --gold-bg:      rgba(192, 57, 43, 0.12);
-  --gold-border:  rgba(192, 57, 43, 0.35);
+  /* Brand — campaign red (#cb3634) and navy (#00315f) */
+  --gold:         #cb3634;
+  --gold-light:   #cb3634;
+  --gold-bg:      rgba(203, 54, 52, 0.12);
+  --gold-border:  rgba(203, 54, 52, 0.35);
+
+  /* Brand navy — same shade site-wide; lighter only for text in dark mode */
+  --navy:         #00315f;
+  --navy-text:    #a3c7ea;
 
   /* Shadows */
   --shadow-sm:    0 1px 3px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4);
   --shadow-md:    0 4px 12px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.4);
+
+  /* Caption labels (small all-caps above section headings) */
+  --caption:      #e5e7eb;
 
   /* Spacing */
   --max-width:    1200px;
@@ -48,14 +55,20 @@
   --text-heading: #111827;
   --text-muted:   #9ca3af;
 
-  /* Brand — campaign red (same hue, light bg) */
-  --gold:         #c0392b;
-  --gold-light:   #a93226;
-  --gold-bg:      rgba(192, 57, 43, 0.08);
-  --gold-border:  rgba(192, 57, 43, 0.3);
+  /* Brand — campaign red (#cb3634) and navy (#00315f) */
+  --gold:         #cb3634;
+  --gold-light:   #cb3634;
+  --gold-bg:      rgba(203, 54, 52, 0.08);
+  --gold-border:  rgba(203, 54, 52, 0.3);
+
+  --navy:         #00315f;
+  --navy-text:    #00315f;
 
   --shadow-sm:    0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
   --shadow-md:    0 4px 12px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+
+  /* Caption labels — black in light mode */
+  --caption:      #111827;
 
   color-scheme: light;
 }

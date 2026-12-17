@@ -4,17 +4,40 @@ import './Events.css'
 
 const WEB3FORMS_ACCESS_KEY = '11254d29-6802-4a15-85cb-14f108798fab'
 
-const INITIAL = { name: '', phone: '', email: '' }
+const INITIAL = { name: '', email: '' }
 
 // Add real events here as they are scheduled.
-// Each entry: { month, day, title, time, location, description }
-const EVENTS = []
+// Each entry: { month, day, title, dateLine, time, location, description, tiers, cta }
+const EVENTS = [
+  {
+    month: 'Feb',
+    day: '23',
+    title: 'Oliver for Judge Taco Party Campaign Kickoff',
+    dateLine: 'Tuesday, February 23, 2027',
+    time: '4:30 PM – 6:30 PM',
+    location: 'American Legion Post 12, 393 Ohio St., Elyria, OH 44035',
+    description:
+      'Join Brandon Oliver to kick off the campaign for Elyria Municipal Court Judge — tacos, drinks, dessert, and a great candidate.',
+    tiers: [
+      { amount: '$25',     label: 'Per person — food, drink, and dessert ticket' },
+      { amount: '$100',    label: 'Table sponsor — includes 2 tickets' },
+      { amount: '$250',    label: 'Beverage/dessert sponsor — includes 4 tickets' },
+      { amount: '$500+',   label: 'Event sponsor — includes 8 tickets' },
+    ],
+    cta: {
+      href: 'https://secure.actblue.com/donate/brandonoliverforjudgetacoparty',
+      label: 'Get Tickets & Sponsorships',
+    },
+    checkNote:
+      'Prefer to pay by check? Make it payable to Oliver for Judge and mail it to Oliver for Judge, 1059 Gulf Rd., Elyria, OH 44035.',
+  },
+]
 
 export default function Events() {
   useSeo({
     title: 'Campaign Events & Appearances | Brandon Oliver for Judge',
     description:
-      'Upcoming events, town halls, and appearances for Brandon G. Oliver’s 2027 campaign for Elyria Municipal Court Judge. Sign up to be notified first.',
+      'Upcoming events for Brandon G. Oliver’s 2027 campaign for Elyria Municipal Court Judge — including the Oliver for Judge Taco Party Campaign Kickoff on February 23, 2027. Sign up to be notified first.',
     path: '/events',
   })
   const [form, setForm]           = useState(INITIAL)
@@ -36,9 +59,6 @@ export default function Events() {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       next.email = 'Please enter a valid email address.'
     }
-    if (form.phone && !/^[\d\s\-().+]{7,15}$/.test(form.phone)) {
-      next.phone = 'Please enter a valid phone number.'
-    }
     return next
   }
 
@@ -53,9 +73,8 @@ export default function Events() {
         access_key: WEB3FORMS_ACCESS_KEY,
         name:    form.name,
         email:   form.email,
-        phone:   form.phone || 'Not provided',
         subject: `Event Updates Request: ${form.name}`,
-        message: `New event updates sign-up:\nName: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone || 'Not provided'}`,
+        message: `New event updates sign-up:\nName: ${form.name}\nEmail: ${form.email}`,
         redirect: false,
       }
       const res  = await fetch('https://api.web3forms.com/submit', {
@@ -99,8 +118,37 @@ export default function Events() {
                 </div>
                 <div className="event-info">
                   <h3>{ev.title}</h3>
-                  <p className="event-meta">{ev.time}{ev.location ? ` · ${ev.location}` : ''}</p>
+                  <p className="event-meta">
+                    {ev.dateLine} · {ev.time}
+                    {ev.location ? ` · ${ev.location}` : ''}
+                  </p>
                   {ev.description && <p className="event-desc">{ev.description}</p>}
+
+                  {ev.tiers?.length > 0 && (
+                    <ul className="event-tiers">
+                      {ev.tiers.map(tier => (
+                        <li key={tier.amount}>
+                          <span className="event-tier-amount">{tier.amount}</span>
+                          <span className="event-tier-label">{tier.label}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {ev.cta && (
+                    <div className="event-actions">
+                      <a
+                        href={ev.cta.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary"
+                      >
+                        {ev.cta.label}
+                      </a>
+                    </div>
+                  )}
+
+                  {ev.checkNote && <p className="event-check-note">{ev.checkNote}</p>}
                 </div>
               </div>
             ))}
@@ -137,7 +185,7 @@ export default function Events() {
                 <div className="form-error-banner" role="alert">{result.message}</div>
               )}
 
-              <div className="form-row-3">
+              <div className="form-row-2">
                 {/* Name */}
                 <div className="form-group">
                   <label htmlFor="ev-name" className="form-label">
@@ -155,24 +203,6 @@ export default function Events() {
                     placeholder="Jane Smith"
                   />
                   {errors.name && <p className="field-error" role="alert">{errors.name}</p>}
-                </div>
-
-                {/* Phone */}
-                <div className="form-group">
-                  <label htmlFor="ev-phone" className="form-label">
-                    Phone <span className="optional-mark">(optional)</span>
-                  </label>
-                  <input
-                    id="ev-phone"
-                    name="phone"
-                    type="tel"
-                    className={`form-input${errors.phone ? ' is-error' : ''}`}
-                    value={form.phone}
-                    onChange={handleChange}
-                    autoComplete="tel"
-                    placeholder="(555) 555-5555"
-                  />
-                  {errors.phone && <p className="field-error" role="alert">{errors.phone}</p>}
                 </div>
 
                 {/* Email */}
